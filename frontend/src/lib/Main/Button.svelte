@@ -184,6 +184,19 @@
 
 	// ioFusion: covers (blinds) show up / down / stop right on the tile
 	let isCover = $derived(typeof entity_id === 'string' && entity_id.startsWith('cover.'));
+	let hasTilt = $derived(
+		isCover && (((($states?.[entity_id]?.attributes?.supported_features as number) ?? 0) & 128) !== 0)
+	);
+	let tiltValue = $derived(
+		Math.round(Number($states?.[entity_id]?.attributes?.current_tilt_position ?? 50))
+	);
+	function setTilt(value: number) {
+		if ($editMode || isDisplayOnly || !$connection || !entity_id) return;
+		callService($connection, 'cover', 'set_cover_tilt_position', {
+			entity_id,
+			tilt_position: value
+		});
+	}
 	function coverCall(service: 'open_cover' | 'close_cover' | 'stop_cover') {
 		if ($editMode || isDisplayOnly || !$connection || !entity_id) return;
 		callService($connection, 'cover', service, { entity_id });
@@ -878,15 +891,31 @@
 	{#if isCover && !$editMode}
 		<div class="cover-ctrl">
 			<button type="button" aria-label="Auf" onclick={(e) => { e.stopPropagation(); coverCall('open_cover'); }}>
-				<Icon icon="mdi:arrow-up" height="none" width="100%" />
+				<Icon icon="mdi:arrow-up" height="1.3rem" width="1.3rem" />
 			</button>
 			<button type="button" aria-label="Stopp" onclick={(e) => { e.stopPropagation(); coverCall('stop_cover'); }}>
-				<Icon icon="mdi:stop" height="none" width="100%" />
+				<Icon icon="mdi:stop" height="1.3rem" width="1.3rem" />
 			</button>
 			<button type="button" aria-label="Ab" onclick={(e) => { e.stopPropagation(); coverCall('close_cover'); }}>
-				<Icon icon="mdi:arrow-down" height="none" width="100%" />
+				<Icon icon="mdi:arrow-down" height="1.3rem" width="1.3rem" />
 			</button>
 		</div>
+		{#if hasTilt}
+			<div class="tilt">
+				<span>Lamellen</span>
+				<input
+					type="range"
+					min="0"
+					max="100"
+					step="5"
+					value={tiltValue}
+					aria-label="Lamellen"
+					onclick={(e) => e.stopPropagation()}
+					onpointerdown={(e) => e.stopPropagation()}
+					onchange={(e) => setTilt(Number((e.currentTarget as HTMLInputElement).value))}
+				/>
+			</div>
+		{/if}
 	{/if}
 
 	<!-- BRIGHTNESS SLIDER OVERLAY -->
@@ -955,8 +984,12 @@
 	}
 
 	.container.has-cover {
-		grid-template-columns: minmax(0, 1fr) auto;
-		grid-template-areas: 'right ctrl';
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas: 'right' 'ctrl' 'tilt';
+		grid-auto-flow: row;
+		align-content: center;
+		row-gap: 0.4rem;
+		padding-bottom: var(--container-padding);
 	}
 
 	.container.has-cover .left {
@@ -965,6 +998,7 @@
 
 	.container.has-cover .right {
 		padding-left: var(--container-padding);
+		padding-top: var(--container-padding);
 	}
 
 	.cover-ctrl {
@@ -972,19 +1006,39 @@
 		display: flex;
 		gap: 0.35rem;
 		align-items: center;
-		padding-right: var(--container-padding);
-		margin-left: auto;
+		padding: 0 var(--container-padding);
+		justify-content: space-between;
 	}
 
 	.cover-ctrl button {
-		width: 2.4rem;
-		height: 2.4rem;
-		padding: 0.5rem;
+		flex: 1;
+		height: 2.2rem;
+		padding: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 1.1rem;
 		border: 0;
 		border-radius: 50%;
 		cursor: pointer;
 		color: inherit;
 		background: rgba(128, 128, 128, 0.25);
+	}
+
+	.tilt {
+		grid-area: tilt;
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0 var(--container-padding);
+		font-size: 0.8rem;
+		opacity: 0.85;
+	}
+
+	.tilt input {
+		flex: 1;
+		min-width: 0;
+		height: 1.6rem;
 	}
 
 	.cover-ctrl button:active {

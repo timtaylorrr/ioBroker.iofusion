@@ -58,6 +58,7 @@ Object.assign(objects, {
 	'hm-rpc.0.THERMO1.1.SET_POINT': obj('Wohnzimmer Heizung', 'level.temperature', 'number', { min: 6, max: 30, unit: '°C' }),
 	'hm-rpc.0.THERMO1.1.ACTUAL_TEMPERATURE': obj('Wohnzimmer Ist-Temperatur', 'value.temperature', 'number', { write: false, unit: '°C' }),
 	// blinds: position + stop button
+	'hm-rpc.0.BLIND1.1.TILT': obj('Wohnzimmer Lamellen', 'level.tilt', 'number', { min: 0, max: 100, unit: '%' }),
 	'hm-rpc.0.BLIND1.1.LEVEL': obj('Wohnzimmer Rollladen', 'level.blind', 'number', { min: 0, max: 100, unit: '%' }),
 	'hm-rpc.0.BLIND1.1.STOP': obj('Wohnzimmer Rollladen Stopp', 'button.stop', 'boolean'),
 	'hm-rpc.0.BLIND2.1.LEVEL': obj('Schlafzimmer Rollladen', 'level.blind', 'number', { min: 0, max: 100, unit: '%' })
