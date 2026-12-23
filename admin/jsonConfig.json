@@ -74,6 +74,13 @@
 			"sm": 12,
 			"newLine": true
 		},
+		"exposeAll": {
+			"type": "checkbox",
+			"label": "Make all data points selectable (like Home Assistant)",
+			"help": "Every ioBroker state becomes an entity in the picker: switches, status values, texts. Without this, only states with a fitting role are shown. Limit the amount with the filter above.",
+			"sm": 12,
+			"newLine": true
+		},
 		"invertCover": {
 			"type": "checkbox",
 			"label": "Invert blind position (0 = open, 100 = closed)",

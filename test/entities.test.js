@@ -81,3 +81,16 @@ test('blinds: position, stop button, toggle and inversion', () => {
 	assert.strictEqual(compressedEntity(noStop, { val: 5 }).a.supported_features, 7);
 	assert.strictEqual(serviceToWrites(noStop, 'cover', 'stop_cover'), undefined);
 });
+
+test('exposeAll makes role-less states selectable but keeps them out of the strict set', () => {
+	const list = [
+		{ id: 'x.0.status', obj: { type: 'state', common: { name: 'Status', role: 'state', type: 'boolean', write: false } } },
+		{ id: 'x.0.wert', obj: { type: 'state', common: { name: 'Wert', role: '', type: 'number', write: false } } },
+		{ id: 'x.0.text', obj: { type: 'state', common: { name: 'Text', role: 'text', type: 'string', write: false } } }
+	];
+	assert.strictEqual(buildRegistry(list).size, 0);
+	const all = buildRegistry(list, { exposeAll: true });
+	assert.strictEqual(all.get('binary_sensor.x_0_status').generic, true);
+	assert.ok(all.get('sensor.x_0_wert'));
+	assert.ok(all.get('sensor.x_0_text'));
+});

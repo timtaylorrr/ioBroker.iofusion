@@ -1,8 +1,12 @@
 {
 	"common": {
 		"name": "iofusion",
-		"version": "0.5.2",
+		"version": "0.6.0",
 		"news": {
+			"0.6.0": {
+				"en": "Option to make all data points selectable (like Home Assistant)",
+				"de": "Option: alle Datenpunkte auswählbar machen (wie bei Home Assistant)"
+			},
 			"0.5.2": {
 				"en": "Blind and dimmer tiles look like inactive switches, square buttons",
 				"de": "Rollo- und Dimmer-Kacheln im Stil inaktiver Schalter, eckige Knöpfe"
@@ -87,6 +91,7 @@
 		"bind": "0.0.0.0",
 		"include": "*",
 		"invertCover": false,
+		"exposeAll": false,
 		"authEnabled": false,
 		"historyInstance": "",
 		"groupBy": "type",

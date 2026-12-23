@@ -124,7 +124,7 @@ class IoFusion extends utils.Adapter {
 
 	async onReady() {
 		this.setState('info.connection', false, true);
-		const { port, bind, include, invertCover, authEnabled, username, password, historyInstance } = this.config;
+		const { port, bind, include, invertCover, exposeAll, authEnabled, username, password, historyInstance } = this.config;
 		const matches = makeFilter(include);
 		const own = `${this.namespace}.`;
 
@@ -153,6 +153,7 @@ class IoFusion extends utils.Adapter {
 		this.bridge = new Bridge(iob, {
 			token,
 			invertCover,
+			exposeAll,
 			log: this.log,
 			config: { latitude: this.latitude, longitude: this.longitude, language: this.language }
 		});
