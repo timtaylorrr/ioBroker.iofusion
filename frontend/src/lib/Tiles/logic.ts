@@ -168,3 +168,16 @@ export function alertActive(rule: AlertRule | undefined, entity: Entity, now: nu
 	if (value === undefined || !hasLimit) return false;
 	return rule.op === 'above' ? value > limit : value < limit;
 }
+
+export function pickupText(days: number | undefined): string {
+	if (days === undefined || days < 0) return '';
+	if (days === 0) return 'heute';
+	return days === 1 ? 'morgen' : `in ${days} Tagen`;
+}
+
+export function presenceText(state: string | undefined): string | undefined {
+	if (state === undefined || ['unknown', 'unavailable', ''].includes(state)) return undefined;
+	if (['on', 'true', 'home'].includes(state.toLowerCase())) return 'Zuhause';
+	if (['off', 'false', 'not_home'].includes(state.toLowerCase())) return 'Abwesend';
+	return state;
+}

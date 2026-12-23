@@ -16,7 +16,7 @@
 	let definition = $derived(TILES[sel?.type]);
 	let options = $derived($entityList(''));
 	// svelte-ignore state_referenced_locally
-	let advanced = $state(sel?.type === 'values');
+	let advanced = $state(sel?.type === 'values' || sel?.type === 'chips');
 	// svelte-ignore state_referenced_locally
 	let hint = $state(!!sel?.alert);
 	// svelte-ignore state_referenced_locally
@@ -189,6 +189,7 @@
 
 	.swatches {
 		display: flex;
+		padding: 0.25rem;
 		flex-wrap: wrap;
 		gap: 0.6rem;
 	}

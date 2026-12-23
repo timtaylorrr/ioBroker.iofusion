@@ -7,6 +7,7 @@
 	import HeatPump from '$lib/Tiles/HeatPump.svelte';
 	import Schedule from '$lib/Tiles/Schedule.svelte';
 	import Values from '$lib/Tiles/Values.svelte';
+	import Chips from '$lib/Tiles/Chips.svelte';
 
 	let { sel, preview = false }: { sel: any; preview?: boolean } = $props();
 
@@ -15,7 +16,8 @@
 		energy_flow: EnergyFlow,
 		heat_pump: HeatPump,
 		schedule: Schedule,
-		values: Values
+		values: Values,
+		chips: Chips
 	};
 
 	let Body = $derived(bodies[sel?.type]);

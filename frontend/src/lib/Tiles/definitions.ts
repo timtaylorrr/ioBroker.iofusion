@@ -134,6 +134,23 @@ TILES.values = {
 	]
 };
 
+TILES.chips = {
+	label: 'Info-Zeile',
+	description: 'Kleine Infos in einer Zeile: Anwesenheit, Temperatur, Müllabfuhr',
+	icon: 'mdi:dots-horizontal-circle-outline',
+	fields: [
+		{ key: 'presence', label: 'Anwesenheit' },
+		{ key: 'outdoor', label: 'Außentemperatur', default: stiebel('heizung_aussentemperatur') },
+		{ key: 'trash', label: 'Nächste Müllabfuhr', default: 'sensor.trashschedule_0_next_typestext' },
+		{
+			key: 'trash_days',
+			label: 'Tage bis zur Abholung',
+			default: 'sensor.trashschedule_0_next_daysleft'
+		},
+		{ key: 'extra', label: 'Weiterer Wert' }
+	]
+};
+
 export const isTile = (type: unknown): type is string =>
 	typeof type === 'string' && Object.hasOwn(TILES, type);
 
@@ -161,6 +178,7 @@ export const BUTTON_SIZES = [
 
 /** grid placement of an item inside a section */
 export function gridSpan(type: string, size?: string): { column: number; row: number } {
+	if (type === 'chips') return { column: 4, row: 1 };
 	if (isTile(type)) return { column: size === 'large' ? 3 : size === 'small' ? 1 : 2, row: 1 };
 	if (type === 'button' && size === 'wide') return { column: 2, row: 1 };
 	if (type === 'button' && size === 'large') return { column: 2, row: 2 };

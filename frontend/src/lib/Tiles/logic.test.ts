@@ -8,6 +8,8 @@ import {
 	heatPumpStatus,
 	isStale,
 	num,
+	pickupText,
+	presenceText,
 	validTime
 } from './logic';
 
@@ -110,7 +112,9 @@ describe('tile hint', () => {
 	it('compares values', () => {
 		expect(alertActive({ entity: 'x', op: 'below', value: '40' }, entity, now)).toBe(true);
 		expect(alertActive({ entity: 'x', op: 'above', value: '40' }, entity, now)).toBe(false);
-		expect(alertActive({ entity: 'x', op: 'equals', value: 'On' }, { state: 'on' }, now)).toBe(true);
+		expect(alertActive({ entity: 'x', op: 'equals', value: 'On' }, { state: 'on' }, now)).toBe(
+			true
+		);
 		expect(alertActive({ entity: 'x', op: 'below', value: '' }, entity, now)).toBe(false);
 		expect(alertActive(undefined, entity, now)).toBe(false);
 	});
@@ -121,5 +125,17 @@ describe('tile hint', () => {
 		expect(alertActive({ entity: 'x', op: 'stale', value: '30' }, gone, now)).toBe(true);
 		expect(alertActive({ entity: 'x', op: 'stale', value: '30' }, entity, now)).toBe(true);
 		expect(alertActive({ entity: 'x', op: 'stale', value: '90' }, entity, now)).toBe(false);
+	});
+});
+
+describe('info chips', () => {
+	it('words pickup and presence, leaves unknown out', () => {
+		expect(pickupText(0)).toBe('heute');
+		expect(pickupText(1)).toBe('morgen');
+		expect(pickupText(5)).toBe('in 5 Tagen');
+		expect(pickupText(undefined)).toBe('');
+		expect(presenceText('on')).toBe('Zuhause');
+		expect(presenceText('unavailable')).toBeUndefined();
+		expect(presenceText('2 Personen')).toBe('2 Personen');
 	});
 });

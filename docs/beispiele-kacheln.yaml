@@ -1,0 +1,60 @@
+# Kacheln aus 0.7.0, Eintraege fuer "items:" eines Abschnitts in dashboard.yaml.
+# Ohne YAML: Bearbeiten > Hinzufuegen > Objekt. Die ids muessen im Dashboard eindeutig sein.
+# Die Kamera-IDs ergeben sich aus dem Namen in der Instanzkonfiguration ("Haustür" -> camera.haust_r).
+- type: chips
+  id: 900001
+  entities:
+    outdoor: sensor.stiebel_isg_0_info_anlage_heizung_aussentemperatur
+    trash: sensor.trashschedule_0_next_typestext
+    trash_days: sensor.trashschedule_0_next_daysleft
+- type: ventilation
+  id: 900002
+  entities:
+    stage: sensor.0_userdata_0_l_ftung_ist_stufe
+    outdoor_temp: sensor.0_userdata_0_l_ftung_ist_aussentemperatur
+    outdoor_humidity: sensor.0_userdata_0_l_ftung_ist_aussenfeuchte
+    supply_temp: sensor.0_userdata_0_l_ftung_ist_zulufttemperatur
+    extract_temp: sensor.0_userdata_0_l_ftung_ist_ablufttemperatur
+    extract_humidity: sensor.0_userdata_0_l_ftung_ist_abluftfeuchte
+    exhaust_temp: sensor.mqtt_0_l_ftungsungsanalge_sensor_exhaust_air_temperature
+    power: sensor.0_userdata_0_l_ftung_ist_leistung
+    filter_days: sensor.0_userdata_0_l_ftung_ist_filtertage
+- type: energy_flow
+  id: 900003
+  entities:
+    ac_power: sensor.solaredge_modbus_0_ac_i_ac_power
+    dc_power: sensor.solaredge_modbus_0_dc_i_dc_power
+    grid_power: sensor.solaredge_modbus_0_meter_1_m_ac_power
+    battery_power: sensor.solaredge_modbus_0_battery_instantaneous_power
+    battery_level: sensor.solaredge_modbus_0_battery_soe
+- type: heat_pump
+  id: 900004
+  entities:
+    water_temp: sensor.stiebel_isg_0_info_anlage_warmwasser_isttemperatur
+    water_target: sensor.stiebel_isg_0_info_anlage_warmwasser_solltemperatur
+    outdoor_temp: sensor.stiebel_isg_0_info_anlage_heizung_aussentemperatur
+    flow_temp: sensor.stiebel_isg_0_info_anlage_heizung_vorlaufisttemperatur
+    return_temp: sensor.stiebel_isg_0_info_anlage_heizung_ruecklaufisttemperatur
+    buffer_temp: sensor.stiebel_isg_0_info_anlage_heizung_pufferisttemperatur
+    status: sensor.modbus_2_inputregisters_32501_betriebsstatus
+- type: schedule
+  id: 900005
+  entities:
+    mon: input_text.0_userdata_0_w_rmepumpe_warmwasser_morgenzeit_1_montag
+    tue: input_text.0_userdata_0_w_rmepumpe_warmwasser_morgenzeit_2_dienstag
+    wed: input_text.0_userdata_0_w_rmepumpe_warmwasser_morgenzeit_3_mittwoch
+    thu: input_text.0_userdata_0_w_rmepumpe_warmwasser_morgenzeit_4_donnerstag
+    fri: input_text.0_userdata_0_w_rmepumpe_warmwasser_morgenzeit_5_freitag
+    sat: input_text.0_userdata_0_w_rmepumpe_warmwasser_morgenzeit_6_samstag
+    sun: input_text.0_userdata_0_w_rmepumpe_warmwasser_morgenzeit_7_sonntag
+- type: values
+  id: 900006
+  entities:
+    v1: sensor.stiebel_isg_0_info_anlage_warmwasser_isttemperatur
+    v2: sensor.stiebel_isg_0_info_anlage_warmwasser_solltemperatur
+- type: camera
+  id: 900007
+  entity_id: camera.haust_r
+- type: camera
+  id: 900008
+  entity_id: camera.garage

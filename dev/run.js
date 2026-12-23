@@ -147,6 +147,9 @@ for (const day of ['1_Montag', '2_Dienstag', '3_Mittwoch', '4_Donnerstag', '5_Fr
 	tileState(`0_userdata.0.Wärmepumpe.Warmwasser.Morgenzeit.${day}`, 'text', '09:30', { write: true, name: `WW Morgenzeit ${day.slice(2)} (HH:MM)` });
 }
 
+tileState('trashschedule.0.next.typesText', 'text', 'Restmüll');
+tileState('trashschedule.0.next.daysLeft', 'value', 1);
+
 const callbacks = [];
 const stateOf = (val) => ({ val, ack: true, ts: Date.now(), lc: Date.now() });
 const emit = (id, val) => {

@@ -112,7 +112,7 @@
 		];
 		const span = large.includes(type) ? { column: 2, row: 4 } : gridSpan(type, size);
 		return `
-			grid-column: span ${span.column};
+			grid-column: ${type === 'chips' ? '1 / -1' : `span ${span.column}`};
 			grid-row: span ${span.row};
 			display: ${type ? '' : 'none'};
 			--mobile-order: ${mobileOrder || 500};
@@ -579,7 +579,9 @@
 			[data-type='ventilation'],
 			[data-type='energy_flow'],
 			[data-type='heat_pump'],
-			[data-type='schedule']
+			[data-type='schedule'],
+			[data-type='chips'],
+			[data-type='configure']
 		) {
 			width: 100%;
 		}

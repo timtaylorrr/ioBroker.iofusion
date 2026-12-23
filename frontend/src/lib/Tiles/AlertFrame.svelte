@@ -43,6 +43,6 @@
 		font-size: 0.72rem;
 		font-weight: 600;
 		pointer-events: none;
-		z-index: 5;
+		z-index: 1;
 	}
 </style>

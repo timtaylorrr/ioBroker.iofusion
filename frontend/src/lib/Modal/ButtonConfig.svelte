@@ -2,7 +2,15 @@
 	import MobileOrder from '$lib/Tiles/MobileOrder.svelte';
 	import AlertConfig from '$lib/Tiles/AlertConfig.svelte';
 	import { BUTTON_SIZES } from '$lib/Tiles/definitions';
-	import { dashboard, states, lang, ripple, templates, entityList, updateDashboard } from '$lib/Stores';
+	import {
+		dashboard,
+		states,
+		lang,
+		ripple,
+		templates,
+		entityList,
+		updateDashboard
+	} from '$lib/Stores';
 	import Button from '$lib/Main/Button.svelte';
 	import Select from '$lib/Components/Select.svelte';
 	import ConfigModal from '$lib/Modal/ConfigModal.svelte';
