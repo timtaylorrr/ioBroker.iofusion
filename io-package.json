@@ -1,8 +1,12 @@
 {
 	"common": {
 		"name": "iofusion",
-		"version": "0.7.0",
+		"version": "0.8.0",
 		"news": {
+			"0.8.0": {
+				"en": "Merge of 0.7.0 tiles with a global size setting for tiles and text (Edit UI > Appearance)",
+				"de": "Zusammenführung von 0.7.0 mit einer globalen Einstellung für die Größe von Kacheln und Schrift (UI bearbeiten > Aussehen)"
+			},
 			"0.7.0": {
 				"en": "New large tiles (ventilation, energy flow, heat pump, hot water schedule), selectable tile size, cameras with server side snapshot proxy, room setpoints selectable",
 				"de": "Neue große Kacheln (Lüftung, Energiefluss, Wärmepumpe, Warmwasser-Zeitplan), wählbare Kachelgröße, Kameras mit serverseitigem Bildabruf, Raum-Sollwerte auswählbar"

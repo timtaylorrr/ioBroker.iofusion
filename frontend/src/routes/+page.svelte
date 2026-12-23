@@ -196,6 +196,12 @@
 			altKeyPressed = false;
 		}
 	}
+
+	// Groesse von Kacheln und Schrift: alles ist in rem, also reicht die Basisschrift
+	$effect(() => {
+		const scale = Number($dashboard?.ui_scale) || 100;
+		document.documentElement.style.fontSize = scale === 100 ? '' : scale + '%';
+	});
 </script>
 
 <svelte:window onkeydown={handleKeydown} onkeyup={handleKeyup} />

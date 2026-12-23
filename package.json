@@ -1,6 +1,6 @@
 {
 	"name": "iobroker.iofusion",
-	"version": "0.7.0",
+	"version": "0.8.0",
 	"description": "Drag-and-drop dashboard for ioBroker, based on ha-fusion",
 	"license": "MIT",
 	"main": "main.js",
