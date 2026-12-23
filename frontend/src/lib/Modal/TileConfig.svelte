@@ -15,17 +15,13 @@
 
 	let definition = $derived(TILES[sel?.type]);
 	let options = $derived($entityList(''));
-	// svelte-ignore state_referenced_locally
 	let advanced = $state(sel?.type === 'values' || sel?.type === 'chips');
-	// svelte-ignore state_referenced_locally
 	let hint = $state(!!sel?.alert);
-	// svelte-ignore state_referenced_locally
 	let phone = $state(!!sel?.mobile_order);
 	// bumped after "reset" and "cancel" so that the pickers show the restored values
 	let version = $state(0);
 
 	// state when the dialog was opened, for "Abbrechen"
-	// svelte-ignore state_referenced_locally
 	const original = $state.snapshot(sel);
 
 	function replace(next: Record<string, any>) {
