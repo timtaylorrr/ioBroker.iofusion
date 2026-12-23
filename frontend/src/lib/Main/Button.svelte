@@ -182,13 +182,20 @@
 		}
 	}
 
+	// ioFusion: covers (blinds) show up / down / stop right on the tile
+	let isCover = $derived(typeof entity_id === 'string' && entity_id.startsWith('cover.'));
+	function coverCall(service: 'open_cover' | 'close_cover' | 'stop_cover') {
+		if ($editMode || isDisplayOnly || !$connection || !entity_id) return;
+		callService($connection, 'cover', service, { entity_id });
+	}
+
 	/**
 	 * Toggles the state of the specified entity
 	 * using the correct service call...
 	 */
 	function toggle() {
 		// For display-only entities, don't do anything when clicked
-		if (isDisplayOnly) {
+		if (isDisplayOnly || isCover) {
 			return; // No action for display-only entities
 		}
 
@@ -720,6 +727,7 @@
 
 <div
 	class="container"
+	class:has-cover={isCover && !$editMode}
 	bind:this={container}
 	data-state={stateOn}
 	data-display-only={isDisplayOnly}
@@ -867,6 +875,20 @@
 		</div>
 	</div>
 
+	{#if isCover && !$editMode}
+		<div class="cover-ctrl">
+			<button type="button" aria-label="Auf" onclick={(e) => { e.stopPropagation(); coverCall('open_cover'); }}>
+				<Icon icon="mdi:arrow-up" height="none" width="100%" />
+			</button>
+			<button type="button" aria-label="Stopp" onclick={(e) => { e.stopPropagation(); coverCall('stop_cover'); }}>
+				<Icon icon="mdi:stop" height="none" width="100%" />
+			</button>
+			<button type="button" aria-label="Ab" onclick={(e) => { e.stopPropagation(); coverCall('close_cover'); }}>
+				<Icon icon="mdi:arrow-down" height="none" width="100%" />
+			</button>
+		</div>
+	{/if}
+
 	<!-- BRIGHTNESS SLIDER OVERLAY -->
 	{#if isLightWithBrightness && (isSliding || targetBrightness !== null)}
 		<div class="brightness-overlay">
@@ -930,6 +952,43 @@
 		justify-content: center;
 		overflow: hidden;
 		padding-right: var(--container-padding);
+	}
+
+	.container.has-cover {
+		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-areas: 'right ctrl';
+	}
+
+	.container.has-cover .left {
+		display: none;
+	}
+
+	.container.has-cover .right {
+		padding-left: var(--container-padding);
+	}
+
+	.cover-ctrl {
+		grid-area: ctrl;
+		display: flex;
+		gap: 0.35rem;
+		align-items: center;
+		padding-right: var(--container-padding);
+		margin-left: auto;
+	}
+
+	.cover-ctrl button {
+		width: 2.4rem;
+		height: 2.4rem;
+		padding: 0.5rem;
+		border: 0;
+		border-radius: 50%;
+		cursor: pointer;
+		color: inherit;
+		background: rgba(128, 128, 128, 0.25);
+	}
+
+	.cover-ctrl button:active {
+		background: rgba(128, 128, 128, 0.55);
 	}
 
 	.icon {
