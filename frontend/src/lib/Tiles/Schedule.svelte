@@ -48,10 +48,10 @@
 </script>
 
 <Card
-	icon="mdi:calendar-clock"
+	icon={sel?.icon || 'mdi:calendar-clock'}
 	title={sel?.name || 'Warmwasser-Zeitplan'}
 	subtitle={error || 'Warm bis spätestens'}
-	color={error ? 'rgb(236, 156, 100)' : 'rgb(110, 160, 240)'}
+	color={error ? 'rgb(236, 156, 100)' : sel?.color || 'rgb(110, 160, 240)'}
 	{preview}
 >
 	<div class="days">

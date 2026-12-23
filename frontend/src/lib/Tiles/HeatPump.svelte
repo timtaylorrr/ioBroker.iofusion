@@ -42,10 +42,10 @@
 </script>
 
 <Card
-	icon="mdi:heat-pump-outline"
+	icon={sel?.icon || 'mdi:heat-pump-outline'}
 	title={sel?.name || 'Wärmepumpe'}
 	{subtitle}
-	color="rgb(236, 130, 100)"
+	color={sel?.color || 'rgb(236, 130, 100)'}
 	muted={stale || !running}
 	{preview}
 >
@@ -120,7 +120,7 @@
 	}
 
 	.fill {
-		stroke: rgb(236, 130, 100);
+		stroke: var(--accent);
 	}
 
 	.mark {

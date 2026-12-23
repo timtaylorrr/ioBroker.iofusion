@@ -5,8 +5,9 @@
 	import ConfigModal from '$lib/Modal/ConfigModal.svelte';
 	import InputClear from '$lib/Components/InputClear.svelte';
 	import Ripple from '$lib/Actions/ripple';
+	import Icon from '@iconify/svelte';
 	import Tile from '$lib/Tiles/Tile.svelte';
-	import { TILES, TILE_SIZES, defaultEntities } from '$lib/Tiles/definitions';
+	import { TILES, TILE_SIZES, COLORS, ICONS, defaultEntities } from '$lib/Tiles/definitions';
 
 	let { isOpen, sel = $bindable() }: { isOpen: boolean; sel: any } = $props();
 
@@ -76,6 +77,36 @@
 			{/each}
 		</div>
 
+		<h2>Farbe</h2>
+
+		<div class="swatches">
+			<button class="auto" class:selected={!sel?.color} onclick={() => set('color')}>Auto</button>
+			{#each COLORS as [value, label] (value)}
+				<button
+					class:selected={sel?.color === value}
+					style:background-color={value}
+					aria-label={label}
+					title={label}
+					onclick={() => set('color', value)}
+				></button>
+			{/each}
+		</div>
+
+		<h2>Symbol</h2>
+
+		<div class="swatches">
+			<button class="auto" class:selected={!sel?.icon} onclick={() => set('icon')}>Auto</button>
+			{#each ICONS as name (name)}
+				<button
+					class:selected={sel?.icon === name}
+					aria-label={name.slice(4)}
+					onclick={() => set('icon', name)}
+				>
+					<Icon icon={name} width="1.3rem" height="1.3rem" />
+				</button>
+			{/each}
+		</div>
+
 		<button class="fold" onclick={() => (advanced = !advanced)} aria-expanded={advanced}>
 			{advanced ? '▾' : '▸'} Datenpunkte
 		</button>
@@ -124,6 +155,31 @@
 		font: inherit;
 		font-weight: 600;
 		cursor: pointer;
+	}
+
+	.swatches {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+	}
+
+	.swatches button {
+		display: grid;
+		place-items: center;
+		min-width: 2.75rem;
+		height: 2.75rem;
+		border-radius: 1.4rem;
+		border: 1px solid rgba(255, 255, 255, 0.15);
+		background: rgba(255, 255, 255, 0.05);
+		color: inherit;
+		font: inherit;
+		font-size: 0.8rem;
+		cursor: pointer;
+	}
+
+	.swatches button.selected {
+		outline: 2px solid #fff;
+		outline-offset: 2px;
 	}
 
 	.secondary {

@@ -147,3 +147,24 @@ export function gridSpan(type: string, size?: string): { column: number; row: nu
 	if (type === 'button' && size === 'large') return { column: 2, row: 2 };
 	return { column: 1, row: 1 };
 }
+
+/** calm accent colours offered in the dialog */
+export const COLORS = [
+	['rgb(94, 200, 216)', 'Türkis'],
+	['rgb(110, 160, 240)', 'Blau'],
+	['rgb(110, 205, 150)', 'Grün'],
+	['rgb(245, 190, 80)', 'Gelb'],
+	['rgb(236, 130, 100)', 'Rot'],
+	['rgb(176, 148, 232)', 'Violett']
+] as const;
+
+export const ICONS = [
+	'mdi:fan',
+	'mdi:solar-power',
+	'mdi:heat-pump-outline',
+	'mdi:water-thermometer',
+	'mdi:thermometer',
+	'mdi:home',
+	'mdi:lightning-bolt',
+	'mdi:calendar-clock'
+];

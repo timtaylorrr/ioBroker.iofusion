@@ -22,7 +22,7 @@
 	} = $props();
 </script>
 
-<div class="card" class:preview>
+<div class="card" class:preview style:--accent={color}>
 	{#if !preview}
 		<header style:--tile-color={muted ? 'rgb(148, 163, 184)' : color}>
 			<span class="shape"><Icon {icon} width="1.35rem" height="1.35rem" /></span>

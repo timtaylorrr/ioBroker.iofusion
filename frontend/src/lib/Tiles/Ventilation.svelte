@@ -43,10 +43,10 @@
 </script>
 
 <Card
-	icon="mdi:fan"
+	icon={sel?.icon || 'mdi:fan'}
 	title={sel?.name || 'Lüftung'}
 	{subtitle}
-	color="rgb(94, 200, 216)"
+	color={sel?.color || 'rgb(94, 200, 216)'}
 	muted={stale || !duration}
 	{preview}
 >
@@ -123,7 +123,7 @@
 	.air,
 	.head {
 		fill: none;
-		stroke: rgb(94, 200, 216);
+		stroke: var(--accent);
 		stroke-width: 2.5;
 		stroke-linecap: round;
 		stroke-linejoin: round;
@@ -135,8 +135,8 @@
 	}
 
 	.housing {
-		fill: rgba(94, 200, 216, 0.07);
-		stroke: rgba(94, 200, 216, 0.28);
+		fill: color-mix(in srgb, var(--accent) 7%, transparent);
+		stroke: color-mix(in srgb, var(--accent) 28%, transparent);
 		stroke-width: 2;
 	}
 
@@ -146,7 +146,7 @@
 	}
 
 	.blade {
-		fill: rgb(94, 200, 216);
+		fill: var(--accent);
 		opacity: 0.85;
 	}
 
@@ -198,7 +198,7 @@
 		display: block;
 		height: 100%;
 		border-radius: inherit;
-		background: rgb(94, 200, 216);
+		background: var(--accent);
 	}
 
 	.low .bar span {

@@ -106,10 +106,10 @@
 </script>
 
 <Card
-	icon="mdi:solar-power"
+	icon={sel?.icon || 'mdi:solar-power'}
 	title={sel?.name || 'Energiefluss'}
 	{subtitle}
-	color="rgb(245, 190, 80)"
+	color={sel?.color || 'rgb(245, 190, 80)'}
 	muted={stale}
 	{preview}
 >
