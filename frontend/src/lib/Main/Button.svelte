@@ -767,7 +767,7 @@
 	class="container"
 	class:has-cover={hasCtrl && !$editMode}
 	bind:this={container}
-	data-state={stateOn}
+	data-state={stateOn && !(hasCtrl && !$editMode)}
 	data-display-only={isDisplayOnly}
 	tabindex="-1"
 	style={!$editMode && !isDisplayOnly
@@ -811,7 +811,7 @@
 	>
 		<div
 			class="icon"
-			data-state={stateOn}
+			data-state={stateOn && !(hasCtrl && !$editMode)}
 			data-display-only={isDisplayOnly}
 			style:--icon-color={iconColor}
 			style:background-color={!isDisplayOnly && sel?.template?.color && template?.color?.output
@@ -879,7 +879,7 @@
 		class:sliding={isSliding}
 	>
 		<!-- NAME -->
-		<div class="name" data-state={stateOn} data-display-only={isDisplayOnly}>
+		<div class="name" data-state={stateOn && !(hasCtrl && !$editMode)} data-display-only={isDisplayOnly}>
 			{@html (sel?.template?.name && template?.name?.output) ||
 				getName(sel, entity, sectionName) ||
 				$lang('unknown')}
@@ -888,7 +888,7 @@
 		<!-- STATE -->
 
 		<!-- only bind clientWidth if marquee is set and use svelte-fast-dimension -->
-		<div class="state" data-state={stateOn} data-display-only={isDisplayOnly}>
+		<div class="state" data-state={stateOn && !(hasCtrl && !$editMode)} data-display-only={isDisplayOnly}>
 			{#if marquee}
 				<div style="width: min-content;" bind:clientWidth={contentWidth}>
 					{#if sel?.state || (sel?.template?.state && template?.state?.output)}
@@ -1052,22 +1052,23 @@
 		gap: 0.35rem;
 		align-items: center;
 		padding: 0 var(--container-padding);
-		justify-content: space-between;
+		justify-content: flex-start;
+		gap: 0.6rem;
 	}
 
 	.cover-ctrl button {
-		flex: 1;
-		height: 2.2rem;
+		background: var(--theme-button-background-color-off, rgba(255, 255, 255, 0.06));
+		color: var(--theme-button-name-color-off, white);
+		border: var(--theme-tile-border, 1px solid rgba(255, 255, 255, 0.12));
+		border-radius: 0.7rem;
+		flex: none;
+		width: 2.4rem;
+		height: 2.4rem;
 		padding: 0;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		border-radius: 1.1rem;
-		border: 0;
-		border-radius: 50%;
 		cursor: pointer;
-		color: inherit;
-		background: rgba(128, 128, 128, 0.25);
 	}
 
 	.tilt {
@@ -1087,7 +1088,7 @@
 	}
 
 	.cover-ctrl button:active {
-		background: rgba(128, 128, 128, 0.55);
+		background: rgba(255, 255, 255, 0.2);
 	}
 
 	.icon {

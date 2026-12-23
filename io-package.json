@@ -1,8 +1,12 @@
 {
 	"common": {
 		"name": "iofusion",
-		"version": "0.5.1",
+		"version": "0.5.2",
 		"news": {
+			"0.5.2": {
+				"en": "Blind and dimmer tiles look like inactive switches, square buttons",
+				"de": "Rollo- und Dimmer-Kacheln im Stil inaktiver Schalter, eckige Knöpfe"
+			},
 			"0.5.1": {
 				"en": "Fix: missing frontend files in 0.4.x/0.5.0",
 				"de": "Fehlerbehebung: fehlende Frontend-Dateien in 0.4.x/0.5.0"
