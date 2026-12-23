@@ -42,6 +42,11 @@ export async function load({ request }): Promise<{
 		loadFile(`${process.env.DATA_DIR || './data'}/dashboard.yaml`)
 	]);
 
+	// ioFusion: without an own setting the page speaks the language of ioBroker
+	if (!configuration.locale && process.env.IOFUSION_LANG) {
+		configuration.locale = process.env.IOFUSION_LANG;
+	}
+
 	// hassUrl from env or server.js
 	// ioFusion: without a configured target the page talks to its own origin.
 	// adapter-node assumes https when ORIGIN is unset, so derive it from headers

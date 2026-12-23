@@ -188,7 +188,10 @@ class IoFusion extends utils.Adapter {
 			return;
 		}
 		if (!auth.enabled) {
-			this.log.warn('ioFusion: login is disabled, everybody who can reach the port can control your devices');
+			this.log.warn(
+				'ioFusion: login is disabled, everybody who can reach the port can control your devices' +
+					(Object.keys(cameras.entities()).length ? ' and see your camera images' : '')
+			);
 		}
 
 		this.server = await startServer({
@@ -199,6 +202,7 @@ class IoFusion extends utils.Adapter {
 			token,
 			bridge: this.bridge,
 			cameras,
+			lang: this.language,
 			log: this.log
 		});
 		this.setState('info.connection', true, true);

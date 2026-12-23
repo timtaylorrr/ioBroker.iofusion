@@ -10,6 +10,7 @@ const { startServer } = require('../lib/server');
 const { ensureDataDir } = require('../lib/data');
 const { buildDashboard, hasViews, writeDashboard } = require('../lib/dashboard');
 const { createAuth } = require('../lib/auth');
+const { createCameras } = require('../lib/cameras');
 const { pickGraphEntities } = require('../lib/history');
 
 const obj = (name, role, type, extra = {}) => ({
@@ -196,7 +197,9 @@ const iob = {
 
 (async () => {
 	const token = 'dev-token';
-	const bridge = new Bridge(iob, { token, config: { language: 'de' } });
+	// DEV_CAMERA=<snapshot url> adds one camera
+	const cameras = createCameras({ camera1Name: 'Haustür', camera1Url: process.env.DEV_CAMERA });
+	const bridge = new Bridge(iob, { cameras, token, config: { language: 'de' } });
 	await bridge.init();
 	const dataDir = path.join(__dirname, '.data');
 	ensureDataDir(dataDir);
@@ -204,7 +207,7 @@ const iob = {
 	// DEV_AUTH=user:password turns the login on
 	const [user, pass] = String(process.env.DEV_AUTH || '').split(':');
 	const auth = createAuth({ enabled: !!process.env.DEV_AUTH, username: user, password: pass, dataDir, lang: 'de' });
-	await startServer({ auth, port: Number(process.env.PORT) || 8095, bind: '127.0.0.1', dataDir, token, bridge });
+	await startServer({ cameras, lang: 'de', auth, port: Number(process.env.PORT) || 8095, bind: '127.0.0.1', dataDir, token, bridge });
 
 	// simulate a battery that runs low after a while
 	setTimeout(() => emit('zigbee.0.00158d0002.battery', 12), 12000);

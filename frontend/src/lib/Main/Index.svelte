@@ -581,7 +581,8 @@
 			[data-type='heat_pump'],
 			[data-type='schedule'],
 			[data-type='chips'],
-			[data-type='configure']
+			[data-type='configure'],
+			[data-type='camera']
 		) {
 			width: 100%;
 		}

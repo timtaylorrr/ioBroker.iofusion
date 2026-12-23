@@ -90,6 +90,7 @@
 </script>
 
 <button
+	class:card={!responsive}
 	style:background-size={size}
 	style:cursor={$editMode || responsive ? 'unset' : 'pointer'}
 	style:height={responsive ? '100%' : `calc(${$itemHeight}px * 4 + 0.4rem * 3)`}
@@ -169,5 +170,24 @@
 		display: grid;
 		box-sizing: border-box;
 		--container-padding: 0.8rem;
+	}
+
+	/* ioFusion: the fixed width of the dashboard card must not overflow narrow screens */
+	button.card {
+		max-width: 100%;
+		grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+	}
+
+	@media all and (max-width: 768px) {
+		button.card :global(img) {
+			width: 100% !important;
+		}
+
+		button.card {
+			/* the fixed inline widths would widen the whole page */
+			width: 100% !important;
+			height: auto !important;
+			aspect-ratio: 16/9;
+		}
 	}
 </style>

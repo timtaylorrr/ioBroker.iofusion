@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { entityList, lang, ripple, states, updateDashboard } from '$lib/Stores';
+	import { entityList, ripple, states, updateDashboard } from '$lib/Stores';
 	import { closeModal } from '$lib/Modals';
 	import Select from '$lib/Components/Select.svelte';
 	import ConfigModal from '$lib/Modal/ConfigModal.svelte';
@@ -43,13 +43,13 @@
 
 <ConfigModal {isOpen} bind:sel title={definition?.label}>
 	{#snippet children(set)}
-		<h2>{$lang('preview')}</h2>
+		<h2>Vorschau</h2>
 
 		<div class="preview">
 			<Tile {sel} />
 		</div>
 
-		<h2>{$lang('name')}</h2>
+		<h2>Name</h2>
 
 		<InputClear condition={sel?.name} onclear={() => set('name')}>
 			{#snippet children(padding)}
@@ -66,7 +66,7 @@
 			{/snippet}
 		</InputClear>
 
-		<h2>{$lang('size')}</h2>
+		<h2>Größe</h2>
 
 		<div class="button-container">
 			{#each TILE_SIZES as [value, label] (value)}
@@ -123,7 +123,7 @@
 						computeIcons={true}
 						clearable={true}
 						{options}
-						placeholder={$lang('entity')}
+						placeholder="Datenpunkt wählen"
 						value={$states?.[sel?.entities?.[field.key]]?.entity_id}
 						onchange={(entity_id) => {
 							const entities = { ...sel?.entities, [field.key]: entity_id };

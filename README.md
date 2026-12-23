@@ -21,7 +21,29 @@ Home Assistant style entities, so the frontend runs unchanged.
 Blind position: 100 is open. If your blinds use 100 for closed, enable "Invert blind position" in the instance settings.
 Thermostats expose one mode (`heat`) and a target temperature; modes, presets and schedules are not mapped yet.
 
-Not supported yet: locks, fans, vacuum cleaners, cameras, alarm panels, todo lists, update entities, thermostat modes and schedules, blind tilt.
+Not supported yet: locks, fans, vacuum cleaners, alarm panels, todo lists, update entities, thermostat modes and schedules.
+
+## Large tiles
+Edit, Add, Object: ventilation, energy flow, heat pump, warm water schedule, several values, info chips.
+Each one is set up in its dialog (data points, size, colour, symbol, hint by state, position on the phone), no YAML needed.
+Examples for this installation: `docs/beispiele-kacheln.yaml`. The schedule writes morning times (`HH:MM`);
+for the warm water states only 03:00 to 15:00 is accepted, like in the control script.
+
+## Cameras
+**Enable "Require login" first.** Without it everybody who can reach the port can see the camera images.
+
+Up to four cameras in the instance settings (name, snapshot URL, user, password stored encrypted).
+The browser only gets `/api/camera_proxy/camera.<name>`; the adapter fetches the picture itself (Basic or Digest login).
+
+- Hikvision: `http://<IP>/ISAPI/Streaming/channels/101/picture`
+- Reolink: `http://<IP>/cgi-bin/api.cgi?cmd=Snap&channel=0` (the login is added by the adapter)
+
+"Accept self-signed certificate" applies to that camera only and is off by default.
+After a refused login the adapter pauses that camera (5 minutes, doubling up to one hour) so that the camera
+does not lock the address. Restart the instance after correcting the password.
+
+## Saving
+Before the dashboard is saved the previous file is copied to `dashboard.yaml.save-<time>` (the last ten are kept).
 
 ## Rooms and automatic dashboard
 On the first start (while no dashboard exists) the adapter builds one from your ioBroker rooms (`enum.rooms`):
@@ -56,6 +78,11 @@ npm test
 `frontend/` is a copy of ha-fusion with small changes (configurable data dir, own-origin connection).
 
 ## Changelog
+
+### 0.7.0
+- Large tiles (ventilation, energy flow, heat pump, warm water schedule, several values, info chips), tile and button sizes
+- Cameras with server side snapshot proxy
+- Room setpoints and SolarEdge values are selectable; a copy is kept before the dashboard is saved
 
 ### 0.3.0
 - Tap toggles a device, a long press opens its detail dialog (no more extra click)
