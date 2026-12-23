@@ -131,6 +131,17 @@
 							set('entities', entities);
 						}}
 					/>
+
+					{#if sel?.type === 'values'}
+						<input
+							class="input label-input"
+							type="text"
+							placeholder="Beschriftung für {field.label}"
+							value={sel?.labels?.[field.key] ?? ''}
+							oninput={(event) =>
+								set('labels', { ...sel?.labels, [field.key]: event.currentTarget.value })}
+						/>
+					{/if}
 				{/each}
 			{/key}
 		{/if}
