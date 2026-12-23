@@ -130,3 +130,41 @@ export function validTime(value: string, min = '03:00', max = '15:00'): string |
 	const text = `${match[1].padStart(2, '0')}:${match[2]}`;
 	return text >= min && text <= max ? text : undefined;
 }
+
+/** optional hint per tile: "if <value> <op> <value> then colour + text" */
+export interface AlertRule {
+	entity?: string;
+	op?: 'above' | 'below' | 'equals' | 'stale';
+	/** compare value; minutes for 'stale' */
+	value?: string;
+	color?: string;
+	text?: string;
+}
+
+/** A missing or unavailable value never triggers a comparison, but counts as "no new data". */
+export function alertActive(rule: AlertRule | undefined, entity: Entity, now: number): boolean {
+	if (!rule?.entity || !rule.op) return false;
+	const state = entity?.state;
+	const known = state !== undefined && !['unknown', 'unavailable', ''].includes(state);
+	const limit = Number(String(rule.value ?? '').replace(',', '.'));
+	const hasLimit = String(rule.value ?? '').trim() !== '' && Number.isFinite(limit);
+
+	if (rule.op === 'stale') {
+		const updated = Date.parse(entity?.last_updated ?? '') || 0;
+		const minutes = hasLimit && limit > 0 ? limit : 15;
+		return !known || now - updated > minutes * 60_000;
+	}
+	if (!known) return false;
+	if (rule.op === 'equals') {
+		const wanted = String(rule.value ?? '')
+			.trim()
+			.toLowerCase();
+		if (!wanted) return false;
+		return hasLimit && num(entity) !== undefined
+			? num(entity) === limit
+			: state.toLowerCase() === wanted;
+	}
+	const value = num(entity);
+	if (value === undefined || !hasLimit) return false;
+	return rule.op === 'above' ? value > limit : value < limit;
+}

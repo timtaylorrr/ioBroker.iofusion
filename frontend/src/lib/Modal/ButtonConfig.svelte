@@ -1,4 +1,5 @@
 <script lang="ts">
+	import AlertConfig from '$lib/Tiles/AlertConfig.svelte';
 	import { BUTTON_SIZES } from '$lib/Tiles/definitions';
 	import { dashboard, states, lang, ripple, templates, entityList, updateDashboard } from '$lib/Stores';
 	import Button from '$lib/Main/Button.svelte';
@@ -729,6 +730,13 @@
 				</button>
 			</div>
 		{/if}
+
+		{#if !$dashboard?.sidebar?.some((item: any) => item?.id === sel?.id)}
+			<details class="extra" open={!!sel?.alert}>
+				<summary>Hinweis bei Zustand</summary>
+				<AlertConfig {sel} {set} />
+			</details>
+		{/if}
 	{/snippet}
 </ConfigModal>
 
@@ -811,5 +819,11 @@
 		display: flex;
 		gap: 0.5rem;
 		align-items: stretch;
+	}
+
+	.extra summary {
+		margin-top: 1.6rem;
+		font-weight: 600;
+		cursor: pointer;
 	}
 </style>

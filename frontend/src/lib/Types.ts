@@ -90,6 +90,14 @@ export interface EmptyItem {
 
 export interface ButtonItem {
 	tile_size?: string;
+	mobile_order?: number;
+	alert?: {
+		entity?: string;
+		op?: string;
+		value?: string;
+		color?: string;
+		text?: string;
+	};
 	type: string;
 	id: number;
 	entity_id: string;

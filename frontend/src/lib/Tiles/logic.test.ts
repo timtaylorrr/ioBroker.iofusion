@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+	alertActive,
 	energyFlows,
 	fanDuration,
 	flowDuration,
@@ -99,5 +100,26 @@ describe('formatting and input', () => {
 		expect(validTime('9:30')).toBe('09:30');
 		for (const bad of ['', '02:59', '15:01', '24:00', '09:60'])
 			expect(validTime(bad)).toBeUndefined();
+	});
+});
+
+describe('tile hint', () => {
+	const now = Date.parse('2026-12-23T12:00:00Z');
+	const entity = { state: '38', last_updated: '2026-12-23T11:00:00Z' };
+
+	it('compares values', () => {
+		expect(alertActive({ entity: 'x', op: 'below', value: '40' }, entity, now)).toBe(true);
+		expect(alertActive({ entity: 'x', op: 'above', value: '40' }, entity, now)).toBe(false);
+		expect(alertActive({ entity: 'x', op: 'equals', value: 'On' }, { state: 'on' }, now)).toBe(true);
+		expect(alertActive({ entity: 'x', op: 'below', value: '' }, entity, now)).toBe(false);
+		expect(alertActive(undefined, entity, now)).toBe(false);
+	});
+
+	it('does not invent values, but reports missing data', () => {
+		const gone = { state: 'unavailable' };
+		expect(alertActive({ entity: 'x', op: 'below', value: '40' }, gone, now)).toBe(false);
+		expect(alertActive({ entity: 'x', op: 'stale', value: '30' }, gone, now)).toBe(true);
+		expect(alertActive({ entity: 'x', op: 'stale', value: '30' }, entity, now)).toBe(true);
+		expect(alertActive({ entity: 'x', op: 'stale', value: '90' }, entity, now)).toBe(false);
 	});
 });

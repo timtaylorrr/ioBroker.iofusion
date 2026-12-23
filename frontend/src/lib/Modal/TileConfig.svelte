@@ -7,6 +7,7 @@
 	import Ripple from '$lib/Actions/ripple';
 	import Icon from '@iconify/svelte';
 	import Tile from '$lib/Tiles/Tile.svelte';
+	import AlertConfig from '$lib/Tiles/AlertConfig.svelte';
 	import { TILES, TILE_SIZES, COLORS, ICONS, defaultEntities } from '$lib/Tiles/definitions';
 
 	let { isOpen, sel = $bindable() }: { isOpen: boolean; sel: any } = $props();
@@ -15,6 +16,8 @@
 	let options = $derived($entityList(''));
 	// svelte-ignore state_referenced_locally
 	let advanced = $state(sel?.type === 'values');
+	// svelte-ignore state_referenced_locally
+	let hint = $state(!!sel?.alert);
 	// bumped after "reset" and "cancel" so that the pickers show the restored values
 	let version = $state(0);
 
@@ -130,6 +133,16 @@
 						}}
 					/>
 				{/each}
+			{/key}
+		{/if}
+
+		<button class="fold" onclick={() => (hint = !hint)} aria-expanded={hint}>
+			{hint ? '▾' : '▸'} Hinweis bei Zustand
+		</button>
+
+		{#if hint}
+			{#key version}
+				<AlertConfig {sel} {set} />
 			{/key}
 		{/if}
 
