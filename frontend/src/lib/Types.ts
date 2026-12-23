@@ -97,6 +97,7 @@ export interface ButtonItem {
 	color?: string;
 	marquee?: boolean;
 	more_info?: boolean;
+	variant?: string;
 	service?: string;
 	state: any;
 	displayOnly?: boolean;

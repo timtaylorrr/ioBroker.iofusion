@@ -74,6 +74,23 @@
 	let suggestDisplayOnly = $derived(isDisplayOnlyDomain(entity_id));
 	let isLightEntity = $derived(getDomain(entity_id) === 'light');
 	let isCoverEntity = $derived(getDomain(entity_id) === 'cover');
+	let variant = $state(sel?.variant ?? 'auto');
+	let variantOptions = $derived(
+		isCoverEntity
+			? [
+					['auto', 'Automatisch'],
+					['standard', 'Standard'],
+					['blind', 'Rollo (Auf, Stopp, Ab)'],
+					['blind_tilt', 'Jalousie (mit Lamellen)']
+				]
+			: isLightEntity
+				? [
+						['auto', 'Automatisch'],
+						['standard', 'Standard'],
+						['dimmer', 'Dimmer (Ein/Aus + Regler)']
+					]
+				: []
+	);
 	let isVacuumEntity = $derived(getDomain(entity_id) === 'vacuum');
 
 	let hideBattery = $state(sel?.hide_battery || false);
@@ -382,6 +399,25 @@
 				<Icon icon="ph:brackets-curly-bold" height="none" /></button
 			>
 		</div>
+
+		<!-- ioFusion: tile type -->
+		{#if variantOptions.length && !displayOnly}
+			<h2>Kacheltyp</h2>
+			<div class="button-container">
+				{#each variantOptions as [value, label]}
+					<button
+						class:selected={variant === value}
+						onclick={() => {
+							variant = value;
+							set('variant', value);
+						}}
+						use:Ripple={$ripple}
+					>
+						{label}
+					</button>
+				{/each}
+			</div>
+		{/if}
 
 		<!-- Display-Only Option Section -->
 		<h2>{$lang('display_only') || 'Display Only'}</h2>

@@ -182,14 +182,39 @@
 		}
 	}
 
-	// ioFusion: covers (blinds) show up / down / stop right on the tile
-	let isCover = $derived(typeof entity_id === 'string' && entity_id.startsWith('cover.'));
+	// ioFusion: tile type (variant). auto = covers get up/stop/down (+ slats), lights unchanged
+	let variant = $derived((sel?.variant as string) ?? 'auto');
+	let isCover = $derived(
+		typeof entity_id === 'string' &&
+			entity_id.startsWith('cover.') &&
+			(variant === 'auto' || variant === 'blind' || variant === 'blind_tilt')
+	);
+	let isDimmer = $derived(
+		typeof entity_id === 'string' && entity_id.startsWith('light.') && variant === 'dimmer'
+	);
+	let hasCtrl = $derived(isCover || isDimmer);
 	let hasTilt = $derived(
-		isCover && (((($states?.[entity_id]?.attributes?.supported_features as number) ?? 0) & 128) !== 0)
+		isCover &&
+			(variant === 'auto' || variant === 'blind_tilt') &&
+			((($states?.[entity_id]?.attributes?.supported_features as number) ?? 0) & 128) !== 0
 	);
 	let tiltValue = $derived(
 		Math.round(Number($states?.[entity_id]?.attributes?.current_tilt_position ?? 50))
 	);
+	let dimValue = $derived(
+		$states?.[entity_id]?.state === 'on'
+			? Math.round((Number($states?.[entity_id]?.attributes?.brightness ?? 255) / 255) * 100)
+			: 0
+	);
+	function setDim(value: number) {
+		if ($editMode || isDisplayOnly || !$connection || !entity_id) return;
+		if (value <= 0) callService($connection, 'light', 'turn_off', { entity_id });
+		else callService($connection, 'light', 'turn_on', { entity_id, brightness_pct: value });
+	}
+	function dimToggle() {
+		if ($editMode || isDisplayOnly || !$connection || !entity_id) return;
+		callService($connection, 'light', 'toggle', { entity_id });
+	}
 	function setTilt(value: number) {
 		if ($editMode || isDisplayOnly || !$connection || !entity_id) return;
 		callService($connection, 'cover', 'set_cover_tilt_position', {
@@ -740,7 +765,7 @@
 
 <div
 	class="container"
-	class:has-cover={isCover && !$editMode}
+	class:has-cover={hasCtrl && !$editMode}
 	bind:this={container}
 	data-state={stateOn}
 	data-display-only={isDisplayOnly}
@@ -888,7 +913,27 @@
 		</div>
 	</div>
 
-	{#if isCover && !$editMode}
+	{#if isDimmer && !$editMode}
+		<div class="cover-ctrl">
+			<button type="button" aria-label="Ein/Aus" onclick={(e) => { e.stopPropagation(); dimToggle(); }}>
+				<Icon icon="mdi:power" height="1.3rem" width="1.3rem" />
+			</button>
+		</div>
+		<div class="tilt">
+			<span>Helligkeit</span>
+			<input
+				type="range"
+				min="0"
+				max="100"
+				step="5"
+				value={dimValue}
+				aria-label="Helligkeit"
+				onclick={(e) => e.stopPropagation()}
+				onpointerdown={(e) => e.stopPropagation()}
+				onchange={(e) => setDim(Number((e.currentTarget as HTMLInputElement).value))}
+			/>
+		</div>
+	{:else if isCover && !$editMode}
 		<div class="cover-ctrl">
 			<button type="button" aria-label="Auf" onclick={(e) => { e.stopPropagation(); coverCall('open_cover'); }}>
 				<Icon icon="mdi:arrow-up" height="1.3rem" width="1.3rem" />
