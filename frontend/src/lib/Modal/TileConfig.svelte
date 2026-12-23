@@ -7,6 +7,7 @@
 	import Ripple from '$lib/Actions/ripple';
 	import Icon from '@iconify/svelte';
 	import Tile from '$lib/Tiles/Tile.svelte';
+	import MobileOrder from '$lib/Tiles/MobileOrder.svelte';
 	import AlertConfig from '$lib/Tiles/AlertConfig.svelte';
 	import { TILES, TILE_SIZES, COLORS, ICONS, defaultEntities } from '$lib/Tiles/definitions';
 
@@ -18,6 +19,8 @@
 	let advanced = $state(sel?.type === 'values');
 	// svelte-ignore state_referenced_locally
 	let hint = $state(!!sel?.alert);
+	// svelte-ignore state_referenced_locally
+	let phone = $state(!!sel?.mobile_order);
 	// bumped after "reset" and "cancel" so that the pickers show the restored values
 	let version = $state(0);
 
@@ -143,6 +146,19 @@
 		{#if hint}
 			{#key version}
 				<AlertConfig {sel} {set} />
+			{/key}
+		{/if}
+
+		<button class="fold" onclick={() => (phone = !phone)} aria-expanded={phone}>
+			{phone ? '▾' : '▸'} Ansicht am Handy
+		</button>
+
+		{#if phone}
+			{#key version}
+				<MobileOrder {sel} {set} />
+				{#if sel?.type === 'values' || sel?.type === 'heat_pump'}
+					<p>Größe „Klein“: am Handy zwei Kacheln nebeneinander.</p>
+				{/if}
 			{/key}
 		{/if}
 

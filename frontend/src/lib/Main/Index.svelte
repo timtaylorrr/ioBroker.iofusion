@@ -102,7 +102,7 @@
     `;
 	}
 
-	function itemStyles(type: string, size?: string) {
+	function itemStyles(type: string, size?: string, mobileOrder?: number) {
 		const large = [
 			'conditional_media',
 			'picture_elements',
@@ -115,6 +115,7 @@
 			grid-column: span ${span.column};
 			grid-row: span ${span.row};
 			display: ${type ? '' : 'none'};
+			--mobile-order: ${mobileOrder || 500};
     `;
 	}
 
@@ -278,7 +279,7 @@
 														data-id={item?.id}
 														class="item"
 														tabindex="-1"
-														style={itemStyles(item?.type, item?.tile_size)}
+														style={itemStyles(item?.type, item?.tile_size, item?.mobile_order)}
 														data-type={item?.type}
 														data-size={item?.tile_size}
 													>
@@ -323,7 +324,7 @@
 											data-id={item?.id}
 											class="item"
 											tabindex="-1"
-											style={itemStyles(item?.type, item?.tile_size)}
+											style={itemStyles(item?.type, item?.tile_size, item?.mobile_order)}
 											data-type={item?.type}
 											data-size={item?.tile_size}
 										>
@@ -408,7 +409,7 @@
 										data-id={item?.id}
 										class="item"
 										tabindex="-1"
-										style={itemStyles(item?.type, item?.tile_size)}
+										style={itemStyles(item?.type, item?.tile_size, item?.mobile_order)}
 										data-type={item?.type}
 										data-size={item?.tile_size}
 									>
@@ -488,7 +489,7 @@
 							data-id={item?.id}
 							class="item"
 							tabindex="-1"
-							style={itemStyles(item?.type, item?.tile_size)}
+							style={itemStyles(item?.type, item?.tile_size, item?.mobile_order)}
 							data-type={item?.type}
 							data-size={item?.tile_size}
 						>
@@ -581,6 +582,20 @@
 			[data-type='schedule']
 		) {
 			width: 100%;
+		}
+
+		/* small values and heat pump tiles fit two side by side */
+		.item:is([data-type='values'], [data-type='heat_pump']):not([data-size='small']) {
+			width: 100%;
+		}
+
+		.item:is([data-type='values'], [data-type='heat_pump'])[data-size='small'] {
+			width: calc(50vw - 1.45rem);
+		}
+
+		/* own order on the phone, within a section; unnumbered items follow */
+		.item {
+			order: var(--mobile-order);
 		}
 
 		.item[data-type='camera'] {

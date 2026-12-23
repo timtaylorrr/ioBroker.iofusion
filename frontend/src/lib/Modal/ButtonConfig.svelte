@@ -1,4 +1,5 @@
 <script lang="ts">
+	import MobileOrder from '$lib/Tiles/MobileOrder.svelte';
 	import AlertConfig from '$lib/Tiles/AlertConfig.svelte';
 	import { BUTTON_SIZES } from '$lib/Tiles/definitions';
 	import { dashboard, states, lang, ripple, templates, entityList, updateDashboard } from '$lib/Stores';
@@ -735,6 +736,11 @@
 			<details class="extra" open={!!sel?.alert}>
 				<summary>Hinweis bei Zustand</summary>
 				<AlertConfig {sel} {set} />
+			</details>
+
+			<details class="extra" open={!!sel?.mobile_order}>
+				<summary>Ansicht am Handy</summary>
+				<MobileOrder {sel} {set} />
 			</details>
 		{/if}
 	{/snippet}
