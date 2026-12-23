@@ -1,8 +1,12 @@
 {
 	"common": {
 		"name": "iofusion",
-		"version": "0.5.0",
+		"version": "0.5.1",
 		"news": {
+			"0.5.1": {
+				"en": "Fix: missing frontend files in 0.4.x/0.5.0",
+				"de": "Fehlerbehebung: fehlende Frontend-Dateien in 0.4.x/0.5.0"
+			},
 			"0.5.0": {
 				"en": "Selectable tile type per button (automatic, standard, blind, venetian blind, dimmer); dimmer tile with on/off button and brightness slider",
 				"de": "Kacheltyp pro Button wählbar (automatisch, Standard, Rollo, Jalousie, Dimmer); Dimmer-Kachel mit Ein/Aus-Knopf und Helligkeitsregler"
