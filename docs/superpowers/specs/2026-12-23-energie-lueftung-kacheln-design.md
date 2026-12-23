@@ -38,3 +38,14 @@ battery.instantaneous_power, battery.SOE.
 
 ## Nicht-Ziele
 Keine Bedienung, keine Historie/Diagramme.
+
+## Erweiterungen (User, 23.12.2026, Teil von 0.7.0)
+- Kacheltypen beim Hinzufuegen waehlbar mit Vorschau, Name, Kurzbeschreibung; danach Konfigurationsdialog
+  mit durchsuchbarer Datenpunktauswahl und Live-Vorschau (ohne YAML), bekannte Datenpunkte vorbelegt.
+- Kachel "heat_pump" (stiebel-isg.0, Statuswort modbus.2 32501); fehlende Werte werden weggelassen.
+- Kachel "schedule": Warmwasser-Morgenzeit je Wochentag (input_text, HH:MM, 03:00-15:00 wie im Skript).
+- Groesse je Kachel (`tile_size`); ohne Angabe wie bisher.
+- Kameras 1-4 in der Instanzkonfiguration, Snapshot-Proxy im Adapter (Basic, Digest, Reolink-Parameter),
+  Passwoerter verschluesselt, nie im Frontend.
+- Raum-Sollwerte (knx "Aktueller Sollwert") als nur lesbare Sensoren.
+- Bedienung: sinnvolle Voreinstellungen, Seltenes eingeklappt, Zuruecksetzen und Abbrechen im Dialog.

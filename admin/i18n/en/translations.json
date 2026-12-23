@@ -20,5 +20,15 @@
 	"Home Assistant counts 100 as open. Enable this if your blinds use 100 for closed.": "Home Assistant counts 100 as open. Enable this if your blinds use 100 for closed.",
 	"Example: hm-rpc.*, zigbee.0.*, 0_userdata.0.*": "Example: hm-rpc.*, zigbee.0.*, 0_userdata.0.*",
 	"Make all data points selectable (like Home Assistant)": "Make all data points selectable (like Home Assistant)",
-	"Every ioBroker state becomes an entity in the picker: switches, status values, texts. Without this, only states with a fitting role are shown. Limit the amount with the filter above.": "Every ioBroker state becomes an entity in the picker: switches, status values, texts. Without this, only states with a fitting role are shown. Limit the amount with the filter above."
+	"Every ioBroker state becomes an entity in the picker: switches, status values, texts. Without this, only states with a fitting role are shown. Limit the amount with the filter above.": "Every ioBroker state becomes an entity in the picker: switches, status values, texts. Without this, only states with a fitting role are shown. Limit the amount with the filter above.",
+	"Camera 1": "Camera 1",
+	"Camera 2": "Camera 2",
+	"Camera 3": "Camera 3",
+	"Name": "Name",
+	"Snapshot URL (JPEG, http/https)": "Snapshot URL (JPEG, http/https)",
+	"Camera user": "Camera user",
+	"Camera password": "Camera password",
+	"Hikvision: http://<IP>/ISAPI/Streaming/channels/101/picture - Reolink: http://<IP>/cgi-bin/api.cgi?cmd=Snap&channel=0": "Hikvision: http://<IP>/ISAPI/Streaming/channels/101/picture - Reolink: http://<IP>/cgi-bin/api.cgi?cmd=Snap&channel=0",
+	"Camera 4": "Camera 4",
+	"Accept self-signed certificate": "Accept self-signed certificate"
 }

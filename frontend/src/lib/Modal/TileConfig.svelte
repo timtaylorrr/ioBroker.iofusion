@@ -1,0 +1,136 @@
+<script lang="ts">
+	import { entityList, lang, ripple, states, updateDashboard } from '$lib/Stores';
+	import { closeModal } from '$lib/Modals';
+	import Select from '$lib/Components/Select.svelte';
+	import ConfigModal from '$lib/Modal/ConfigModal.svelte';
+	import InputClear from '$lib/Components/InputClear.svelte';
+	import Ripple from '$lib/Actions/ripple';
+	import Tile from '$lib/Tiles/Tile.svelte';
+	import { TILES, TILE_SIZES, defaultEntities } from '$lib/Tiles/definitions';
+
+	let { isOpen, sel = $bindable() }: { isOpen: boolean; sel: any } = $props();
+
+	let definition = $derived(TILES[sel?.type]);
+	let options = $derived($entityList(''));
+	let advanced = $state(false);
+	// bumped after "reset" and "cancel" so that the pickers show the restored values
+	let version = $state(0);
+
+	// state when the dialog was opened, for "Abbrechen"
+	// svelte-ignore state_referenced_locally
+	const original = $state.snapshot(sel);
+
+	function replace(next: Record<string, any>) {
+		sel = updateDashboard(sel, (live) => {
+			for (const key of Object.keys(live)) delete live[key];
+			Object.assign(live, structuredClone(next));
+		});
+		version += 1;
+	}
+
+	const reset = () =>
+		replace({ id: sel.id, type: sel.type, entities: defaultEntities(sel.type, $states) });
+
+	function cancel() {
+		replace(original);
+		closeModal();
+	}
+</script>
+
+<ConfigModal {isOpen} bind:sel title={definition?.label}>
+	{#snippet children(set)}
+		<h2>{$lang('preview')}</h2>
+
+		<div class="preview">
+			<Tile {sel} />
+		</div>
+
+		<h2>{$lang('name')}</h2>
+
+		<InputClear condition={sel?.name} onclear={() => set('name')}>
+			{#snippet children(padding)}
+				<input
+					class="input"
+					type="text"
+					placeholder={definition?.label}
+					value={sel?.name ?? ''}
+					oninput={(event) => set('name', event.currentTarget.value || undefined)}
+					autocomplete="off"
+					spellcheck="false"
+					style:padding
+				/>
+			{/snippet}
+		</InputClear>
+
+		<h2>{$lang('size')}</h2>
+
+		<div class="button-container">
+			{#each TILE_SIZES as [value, label] (value)}
+				<button
+					class:selected={(sel?.tile_size ?? '') === value}
+					onclick={() => set('tile_size', value || undefined)}
+					use:Ripple={$ripple}
+				>
+					{label}
+				</button>
+			{/each}
+		</div>
+
+		<button class="fold" onclick={() => (advanced = !advanced)} aria-expanded={advanced}>
+			{advanced ? '▾' : '▸'} Datenpunkte
+		</button>
+
+		{#if advanced}
+			{#key version}
+				{#each definition?.fields ?? [] as field (field.key)}
+					<h2>{field.label}</h2>
+
+					<Select
+						computeIcons={true}
+						clearable={true}
+						{options}
+						placeholder={$lang('entity')}
+						value={$states?.[sel?.entities?.[field.key]]?.entity_id}
+						onchange={(entity_id) => {
+							const entities = { ...sel?.entities, [field.key]: entity_id };
+							if (!entity_id) delete entities[field.key];
+							set('entities', entities);
+						}}
+					/>
+				{/each}
+			{/key}
+		{/if}
+
+		<div class="button-container secondary">
+			<button onclick={reset} use:Ripple={$ripple}>Zurücksetzen</button>
+			<button onclick={cancel} use:Ripple={$ripple}>Abbrechen</button>
+		</div>
+	{/snippet}
+</ConfigModal>
+
+<style>
+	.preview {
+		max-width: 29.4rem;
+		/* the preview is for looking only */
+		pointer-events: none;
+	}
+
+	.fold {
+		margin-top: 1.6rem;
+		padding: 0.6rem 0;
+		background: none;
+		border: none;
+		color: inherit;
+		font: inherit;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	.secondary {
+		margin-top: 1.6rem;
+	}
+
+	.secondary button {
+		white-space: normal;
+	}
+</style>

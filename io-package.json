@@ -1,8 +1,12 @@
 {
 	"common": {
 		"name": "iofusion",
-		"version": "0.6.0",
+		"version": "0.7.0",
 		"news": {
+			"0.7.0": {
+				"en": "New large tiles (ventilation, energy flow, heat pump, hot water schedule), selectable tile size, cameras with server side snapshot proxy, room setpoints selectable",
+				"de": "Neue große Kacheln (Lüftung, Energiefluss, Wärmepumpe, Warmwasser-Zeitplan), wählbare Kachelgröße, Kameras mit serverseitigem Bildabruf, Raum-Sollwerte auswählbar"
+			},
 			"0.6.0": {
 				"en": "Option to make all data points selectable (like Home Assistant)",
 				"de": "Option: alle Datenpunkte auswählbar machen (wie bei Home Assistant)"
@@ -96,13 +100,41 @@
 		"historyInstance": "",
 		"groupBy": "type",
 		"username": "",
-		"password": ""
+		"password": "",
+		"camera1Name": "",
+		"camera1Url": "",
+		"camera1User": "",
+		"camera1Password": "",
+		"camera2Name": "",
+		"camera2Url": "",
+		"camera2User": "",
+		"camera2Password": "",
+		"camera3Name": "",
+		"camera3Url": "",
+		"camera3User": "",
+		"camera3Password": "",
+		"camera1SelfSigned": false,
+		"camera2SelfSigned": false,
+		"camera3SelfSigned": false,
+		"camera4Name": "",
+		"camera4Url": "",
+		"camera4User": "",
+		"camera4Password": "",
+		"camera4SelfSigned": false
 	},
 	"encryptedNative": [
-		"password"
+		"password",
+		"camera1Password",
+		"camera2Password",
+		"camera3Password",
+		"camera4Password"
 	],
 	"protectedNative": [
-		"password"
+		"password",
+		"camera1Password",
+		"camera2Password",
+		"camera3Password",
+		"camera4Password"
 	],
 	"objects": [],
 	"instanceObjects": [

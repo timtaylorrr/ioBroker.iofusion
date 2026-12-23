@@ -5,6 +5,7 @@ const utils = require('@iobroker/adapter-core');
 const { Bridge } = require('./lib/bridge');
 const { startServer } = require('./lib/server');
 const { ensureDataDir, loadToken } = require('./lib/data');
+const { createCameras } = require('./lib/cameras');
 const { nameOf } = require('./lib/entities');
 const { buildDashboard, hasViews, writeDashboard, migrateTheme } = require('./lib/dashboard');
 const { createAuth } = require('./lib/auth');
@@ -150,8 +151,10 @@ class IoFusion extends utils.Adapter {
 		const dataDir = (this.dataDir = path.join(utils.getAbsoluteInstanceDataDir(this), 'data'));
 		ensureDataDir(dataDir);
 		const token = loadToken(dataDir);
+		const cameras = createCameras(this.config, this.log);
 		this.bridge = new Bridge(iob, {
 			token,
+			cameras,
 			invertCover,
 			exposeAll,
 			log: this.log,
@@ -195,6 +198,7 @@ class IoFusion extends utils.Adapter {
 			dataDir,
 			token,
 			bridge: this.bridge,
+			cameras,
 			log: this.log
 		});
 		this.setState('info.connection', true, true);

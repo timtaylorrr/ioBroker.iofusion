@@ -9,6 +9,7 @@
 	import Scenes from '$lib/Main/Scenes.svelte';
 	import { handleVisibility, mediaQueries } from '$lib/Conditional';
 	import { generateId } from '$lib/Utils';
+	import { gridSpan } from '$lib/Tiles/definitions';
 	import { transferLegacyItem, transferLegacySection } from './legacyDrag';
 
 	let { view, altKeyPressed }: { view: any; altKeyPressed: boolean } = $props();
@@ -101,7 +102,7 @@
     `;
 	}
 
-	function itemStyles(type: string) {
+	function itemStyles(type: string, size?: string) {
 		const large = [
 			'conditional_media',
 			'picture_elements',
@@ -109,9 +110,10 @@
 			'spotify_player_large',
 			'entities'
 		];
+		const span = large.includes(type) ? { column: 2, row: 4 } : gridSpan(type, size);
 		return `
-			grid-column: ${large.includes(type) ? 'span 2' : 'span 1'};
-			grid-row: ${large.includes(type) ? 'span 4' : 'span 1'};
+			grid-column: span ${span.column};
+			grid-row: span ${span.row};
 			display: ${type ? '' : 'none'};
     `;
 	}
@@ -276,7 +278,9 @@
 														data-id={item?.id}
 														class="item"
 														tabindex="-1"
-														style={itemStyles(item?.type)}
+														style={itemStyles(item?.type, item?.tile_size)}
+														data-type={item?.type}
+														data-size={item?.tile_size}
 													>
 														<Content {item} sectionName={nestedSection?.name} />
 													</div>
@@ -319,7 +323,9 @@
 											data-id={item?.id}
 											class="item"
 											tabindex="-1"
-											style={itemStyles(item?.type)}
+											style={itemStyles(item?.type, item?.tile_size)}
+											data-type={item?.type}
+											data-size={item?.tile_size}
 										>
 											<Content {item} sectionName={stackSection?.name} />
 										</div>
@@ -398,7 +404,14 @@
 								use:onDndReceive={(detail) => receiveItem(String(stackSection.id), detail)}
 							>
 								{#each stackSection?.items ?? [] as item (item.id)}
-									<div data-id={item?.id} class="item" tabindex="-1" style={itemStyles(item?.type)}>
+									<div
+										data-id={item?.id}
+										class="item"
+										tabindex="-1"
+										style={itemStyles(item?.type, item?.tile_size)}
+										data-type={item?.type}
+										data-size={item?.tile_size}
+									>
 										<Content {item} sectionName={stackSection?.name} />
 									</div>
 								{/each}
@@ -471,7 +484,14 @@
 					use:onDndReceive={(detail) => receiveItem(String(section.id), detail)}
 				>
 					{#each section?.items ?? [] as item (item.id)}
-						<div data-id={item?.id} class="item" tabindex="-1" style={itemStyles(item?.type)}>
+						<div
+							data-id={item?.id}
+							class="item"
+							tabindex="-1"
+							style={itemStyles(item?.type, item?.tile_size)}
+							data-type={item?.type}
+							data-size={item?.tile_size}
+						>
 							<Content {item} sectionName={section?.name} />
 						</div>
 					{/each}
@@ -534,6 +554,7 @@
 	.item {
 		position: relative;
 		border-radius: 0.65rem;
+		min-width: 0;
 	}
 
 	/* Phone and Tablet (portrait) */
@@ -550,6 +571,25 @@
 		.items {
 			display: flex;
 			flex-wrap: wrap;
+		}
+
+		/* large tiles and cameras use the full width of a phone */
+		.item:is(
+			[data-type='ventilation'],
+			[data-type='energy_flow'],
+			[data-type='heat_pump'],
+			[data-type='schedule']
+		) {
+			width: 100%;
+		}
+
+		.item[data-type='camera'] {
+			max-width: 100%;
+			overflow: hidden;
+		}
+
+		.item:is([data-size='wide'], [data-size='large'])[data-type='button'] {
+			width: 100%;
 		}
 	}
 

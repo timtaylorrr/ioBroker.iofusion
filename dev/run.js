@@ -123,6 +123,30 @@ const values = {
 };
 Object.assign(values, bigValues);
 
+// data for the large tiles, same ids as on the real installation
+const tileState = (id, role, val, extra = {}) => {
+	objects[id] = obj(id.split('.').pop(), role, typeof val === 'number' ? 'number' : 'string', { write: false, ...extra });
+	objects[id]._id = id;
+	values[id] = val;
+};
+for (const [name, val, unit] of [['Stufe', 2], ['AussenTemperatur', 7.1, '°C'], ['AussenFeuchte', 88, '%'], ['ZuluftTemperatur', 20.6, '°C'], ['AbluftTemperatur', 21.6, '°C'], ['AbluftFeuchte', 45, '%'], ['Leistung', 78, 'W'], ['FilterTage', 162, 'd']]) {
+	tileState(`0_userdata.0.Lüftung.Ist.${name}`, 'value', val, { unit });
+}
+tileState('mqtt.0.lüftungsungsanalge.sensor.exhaust_air_temperature', 'variable', 9.7);
+tileState('solaredge-modbus.0.ac.I_AC_Power', 'state', 2450);
+tileState('solaredge-modbus.0.dc.I_DC_Power', 'state', 2520);
+tileState('solaredge-modbus.0.meter.1.M_AC_Power', 'state', 620);
+tileState('solaredge-modbus.0.battery.instantaneous_power', 'state', 900);
+tileState('solaredge-modbus.0.battery.SOE', 'state', 62);
+const isg = 'stiebel-isg.0.Info.ANLAGE';
+for (const [name, val] of [['WARMWASSER.ISTTEMPERATUR', 43.3], ['WARMWASSER.SOLLTEMPERATUR', 47], ['HEIZUNG.AUSSENTEMPERATUR', 6.4], ['HEIZUNG.VORLAUFISTTEMPERATUR', 34.1], ['HEIZUNG.RUECKLAUFISTTEMPERATUR', 29.8], ['HEIZUNG.PUFFERISTTEMPERATUR', 31.2]]) {
+	tileState(`${isg}.${name}`, 'value.temperature', val, { unit: '°C' });
+}
+tileState('modbus.2.inputRegisters.32501_Betriebsstatus', 'state', (1 << 6) | (1 << 5));
+for (const day of ['1_Montag', '2_Dienstag', '3_Mittwoch', '4_Donnerstag', '5_Freitag', '6_Samstag', '7_Sonntag']) {
+	tileState(`0_userdata.0.Wärmepumpe.Warmwasser.Morgenzeit.${day}`, 'text', '09:30', { write: true, name: `WW Morgenzeit ${day.slice(2)} (HH:MM)` });
+}
+
 const callbacks = [];
 const stateOf = (val) => ({ val, ack: true, ts: Date.now(), lc: Date.now() });
 const emit = (id, val) => {

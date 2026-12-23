@@ -766,6 +766,7 @@
 <div
 	class="container"
 	class:has-cover={hasCtrl && !$editMode}
+	data-size={sel?.tile_size}
 	bind:this={container}
 	data-state={stateOn && !(hasCtrl && !$editMode)}
 	data-display-only={isDisplayOnly}
@@ -775,7 +776,11 @@
 		: isDisplayOnly
 			? 'cursor: default;'
 			: ''}
-	style:min-height="{$itemHeight}px"
+	style:min-height="{sel?.tile_size === 'large'
+		? $itemHeight * 2 + 6.4
+		: sel?.tile_size === 'small'
+			? $itemHeight * 0.75
+			: $itemHeight}px"
 	onpointerenter={handlePointer}
 	onpointerdown={pressDown}
 	onpointermove={pressMove}
@@ -1244,10 +1249,62 @@
 		color: var(--theme-display-only-state-color, rgba(255, 255, 255, 0.7));
 	}
 
+	/* ioFusion: selectable tile size */
+	.container[data-size='small'] {
+		height: auto;
+		--container-padding: 0.45rem;
+	}
+
+	.container[data-size='small'] .icon {
+		--icon-size: 1.9rem;
+		padding: 0.35rem;
+	}
+
+	.container[data-size='small'] .name {
+		font-size: 0.85rem;
+	}
+
+	.container[data-size='small'] .state {
+		font-size: 0.75rem;
+		margin-top: 0;
+	}
+
+	.container[data-size='large']:not(.has-cover) {
+		--container-padding: 1.2rem;
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas: 'left' 'right';
+		align-content: space-between;
+	}
+
+	.container[data-size='large']:not(.has-cover) .left {
+		justify-content: flex-start;
+	}
+
+	.container[data-size='large']:not(.has-cover) .right {
+		padding: 0 var(--container-padding) var(--container-padding);
+	}
+
+	.container[data-size='large'] .icon {
+		--icon-size: 3.8rem;
+		padding: 0.8rem;
+	}
+
+	.container[data-size='large'] .name {
+		font-size: 1.15rem;
+	}
+
+	.container[data-size='large'] .state {
+		font-size: 1.05rem;
+	}
+
 	/* Phone and Tablet (portrait) */
 	@media all and (max-width: 768px) {
 		.container {
 			width: calc(50vw - 1.45rem);
+		}
+
+		.container:is([data-size='wide'], [data-size='large']) {
+			width: 100%;
 		}
 	}
 </style>

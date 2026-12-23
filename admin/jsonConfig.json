@@ -53,8 +53,14 @@
 			"type": "select",
 			"label": "Group the generated dashboard by",
 			"options": [
-				{ "label": "Device type (lights, blinds, climate ...)", "value": "type" },
-				{ "label": "Function (enum.functions)", "value": "function" }
+				{
+					"label": "Device type (lights, blinds, climate ...)",
+					"value": "type"
+				},
+				{
+					"label": "Function (enum.functions)",
+					"value": "function"
+				}
 			],
 			"sm": 6,
 			"newLine": true
@@ -87,6 +93,146 @@
 			"help": "Home Assistant counts 100 as open. Enable this if your blinds use 100 for closed.",
 			"sm": 12,
 			"newLine": true
+		},
+		"_cam1": {
+			"type": "header",
+			"text": "Camera 1",
+			"size": 5,
+			"sm": 12,
+			"newLine": true
+		},
+		"camera1Name": {
+			"type": "text",
+			"label": "Name",
+			"sm": 4,
+			"newLine": true
+		},
+		"camera1Url": {
+			"type": "text",
+			"label": "Snapshot URL (JPEG, http/https)",
+			"sm": 8,
+			"help": "Hikvision: http://<IP>/ISAPI/Streaming/channels/101/picture - Reolink: http://<IP>/cgi-bin/api.cgi?cmd=Snap&channel=0"
+		},
+		"camera1User": {
+			"type": "text",
+			"label": "Camera user",
+			"sm": 4,
+			"newLine": true
+		},
+		"camera1Password": {
+			"type": "password",
+			"label": "Camera password",
+			"sm": 4
+		},
+		"camera1SelfSigned": {
+			"type": "checkbox",
+			"label": "Accept self-signed certificate",
+			"sm": 4
+		},
+		"_cam2": {
+			"type": "header",
+			"text": "Camera 2",
+			"size": 5,
+			"sm": 12,
+			"newLine": true
+		},
+		"camera2Name": {
+			"type": "text",
+			"label": "Name",
+			"sm": 4,
+			"newLine": true
+		},
+		"camera2Url": {
+			"type": "text",
+			"label": "Snapshot URL (JPEG, http/https)",
+			"sm": 8,
+			"help": "Hikvision: http://<IP>/ISAPI/Streaming/channels/101/picture - Reolink: http://<IP>/cgi-bin/api.cgi?cmd=Snap&channel=0"
+		},
+		"camera2User": {
+			"type": "text",
+			"label": "Camera user",
+			"sm": 4,
+			"newLine": true
+		},
+		"camera2Password": {
+			"type": "password",
+			"label": "Camera password",
+			"sm": 4
+		},
+		"camera2SelfSigned": {
+			"type": "checkbox",
+			"label": "Accept self-signed certificate",
+			"sm": 4
+		},
+		"_cam3": {
+			"type": "header",
+			"text": "Camera 3",
+			"size": 5,
+			"sm": 12,
+			"newLine": true
+		},
+		"camera3Name": {
+			"type": "text",
+			"label": "Name",
+			"sm": 4,
+			"newLine": true
+		},
+		"camera3Url": {
+			"type": "text",
+			"label": "Snapshot URL (JPEG, http/https)",
+			"sm": 8,
+			"help": "Hikvision: http://<IP>/ISAPI/Streaming/channels/101/picture - Reolink: http://<IP>/cgi-bin/api.cgi?cmd=Snap&channel=0"
+		},
+		"camera3User": {
+			"type": "text",
+			"label": "Camera user",
+			"sm": 4,
+			"newLine": true
+		},
+		"camera3Password": {
+			"type": "password",
+			"label": "Camera password",
+			"sm": 4
+		},
+		"camera3SelfSigned": {
+			"type": "checkbox",
+			"label": "Accept self-signed certificate",
+			"sm": 4
+		},
+		"_cam4": {
+			"type": "header",
+			"text": "Camera 4",
+			"size": 5,
+			"sm": 12,
+			"newLine": true
+		},
+		"camera4Name": {
+			"type": "text",
+			"label": "Name",
+			"sm": 4,
+			"newLine": true
+		},
+		"camera4Url": {
+			"type": "text",
+			"label": "Snapshot URL (JPEG, http/https)",
+			"sm": 8,
+			"help": "Hikvision: http://<IP>/ISAPI/Streaming/channels/101/picture - Reolink: http://<IP>/cgi-bin/api.cgi?cmd=Snap&channel=0"
+		},
+		"camera4User": {
+			"type": "text",
+			"label": "Camera user",
+			"sm": 4,
+			"newLine": true
+		},
+		"camera4Password": {
+			"type": "password",
+			"label": "Camera password",
+			"sm": 4
+		},
+		"camera4SelfSigned": {
+			"type": "checkbox",
+			"label": "Accept self-signed certificate",
+			"sm": 4
 		}
 	}
 }

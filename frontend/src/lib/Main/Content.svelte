@@ -9,6 +9,9 @@
 	import Entities from '$lib/Main/Entities.svelte';
 	import SpotifyPlayer from '$lib/Main/SpotifyPlayer.svelte';
 
+	import Tile from '$lib/Tiles/Tile.svelte';
+	import { isTile } from '$lib/Tiles/definitions';
+
 	let { item, sectionName = undefined }: { item: any; sectionName?: string } = $props();
 </script>
 
@@ -30,6 +33,8 @@
 	<PictureElements sel={item} />
 {:else if item?.type === 'camera'}
 	<Camera sel={item} responsive={false} muted={true} controls={false} />
+{:else if isTile(item?.type)}
+	<Tile sel={item} />
 {:else if item?.type === 'empty'}
 	<Empty sel={item} />
 {:else}

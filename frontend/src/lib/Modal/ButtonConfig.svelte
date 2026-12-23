@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { states, lang, ripple, templates, entityList, updateDashboard } from '$lib/Stores';
+	import { BUTTON_SIZES } from '$lib/Tiles/definitions';
+	import { dashboard, states, lang, ripple, templates, entityList, updateDashboard } from '$lib/Stores';
 	import Button from '$lib/Main/Button.svelte';
 	import Select from '$lib/Components/Select.svelte';
 	import ConfigModal from '$lib/Modal/ConfigModal.svelte';
@@ -401,6 +402,22 @@
 		</div>
 
 		<!-- ioFusion: tile type -->
+		{#if !$dashboard?.sidebar?.some((item: any) => item?.id === sel?.id)}
+			<h2>{$lang('size')}</h2>
+
+			<div class="button-container">
+				{#each BUTTON_SIZES as [value, label] (value)}
+					<button
+						class:selected={(sel?.tile_size ?? '') === value}
+						onclick={() => set('tile_size', value || undefined)}
+						use:Ripple={$ripple}
+					>
+						{label}
+					</button>
+				{/each}
+			</div>
+		{/if}
+
 		{#if variantOptions.length && !displayOnly}
 			<h2>Kacheltyp</h2>
 			<div class="button-container">

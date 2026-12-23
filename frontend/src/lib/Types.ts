@@ -89,6 +89,7 @@ export interface EmptyItem {
 }
 
 export interface ButtonItem {
+	tile_size?: string;
 	type: string;
 	id: number;
 	entity_id: string;

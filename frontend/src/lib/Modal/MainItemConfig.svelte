@@ -24,6 +24,9 @@
 	import DaysSince from '$lib/Main/DaysSince.svelte';
 	import SpotifyPlayer from '$lib/Main/SpotifyPlayer.svelte';
 
+	import Tile from '$lib/Tiles/Tile.svelte';
+	import { TILES, defaultEntities, isTile } from '$lib/Tiles/definitions';
+
 	let { isOpen, sel }: { isOpen: boolean; sel: any } = $props();
 
 	// `sel` is a plain prop, so it can't be reassigned after refreshDashboard()
@@ -72,12 +75,14 @@
 	let itemTypes: {
 		id: string;
 		type: string;
+		description?: string;
 		component?: any;
 		props?: any;
 		style?: any;
 	}[] = $derived([
 		{
 			id: 'button',
+			description: 'Gerät oder Wert schalten und anzeigen',
 			type: $lang('button'),
 			component: Button,
 			props: {
@@ -87,6 +92,7 @@
 		},
 		{
 			id: 'days_since',
+			description: 'Tage seit dem letzten Ereignis',
 			type: $lang('days_since') || 'Days Since',
 			component: DaysSince,
 			props: {
@@ -95,6 +101,7 @@
 		},
 		{
 			id: 'spotify_player',
+			description: 'Kleiner Spotify-Player',
 			type: $lang('spotify_player') || 'Spotify Player',
 			component: SpotifyPlayer,
 			props: {
@@ -103,6 +110,7 @@
 		},
 		{
 			id: 'spotify_player_large',
+			description: 'Großer Spotify-Player',
 			type: $lang('spotify_player_large') || 'Spotify Player Large',
 			component: SpotifyPlayer,
 			props: {
@@ -112,6 +120,7 @@
 		},
 		{
 			id: 'entities',
+			description: 'Mehrere Werte als Liste',
 			type: $lang('entities'),
 			component: Entities,
 			props: {
@@ -121,6 +130,7 @@
 		},
 		{
 			id: 'camera',
+			description: 'Kamerabild, Klick öffnet groß',
 			type: $lang('camera'),
 			component: Camera,
 			props: {
@@ -133,6 +143,7 @@
 		},
 		{
 			id: 'picture_elements',
+			description: 'Eigenes Bild mit Elementen',
 			type: $lang('picture_elements'),
 			component: PictureElements,
 			props: {
@@ -141,6 +152,7 @@
 		},
 		{
 			id: 'empty',
+			description: 'Platzhalter im Raster',
 			type: $lang('empty'),
 			component: Empty,
 			props: {
@@ -149,6 +161,7 @@
 		},
 		{
 			id: 'conditional_media',
+			description: 'Zeigt, was gerade läuft',
 			type: `${$lang('conditional')} ${$lang('media')?.toLocaleLowerCase()}`,
 			component: ConditionalMedia,
 			props: {
@@ -158,14 +171,31 @@
 		}
 	]);
 
+	let tileTypes = $derived(
+		Object.entries(TILES).map(([id, tile]) => ({
+			id,
+			type: tile.label,
+			description: tile.description,
+			icon: tile.icon,
+			component: Tile,
+			style: undefined as any,
+			props: {
+				preview: true,
+				sel: { id: selected?.id, type: id, entities: defaultEntities(id, $states) }
+			}
+		}))
+	);
+
 	let filter = $derived(
-		itemTypes
+		[...itemTypes, ...tileTypes]
 			.filter(
 				({ id, type }) =>
 					id.toLowerCase().includes(searchString.toLowerCase()) ||
 					type.toLowerCase().includes(searchString.toLowerCase())
 			)
 			.sort((a, b) => a.type.localeCompare(b.type))
+			// the large ioFusion tiles first
+			.sort((a, b) => Number(isTile(b.id)) - Number(isTile(a.id)))
 	);
 
 	async function handleClick(id: string) {
@@ -176,6 +206,7 @@
 		if (selected && selected?.type) {
 			selected = updateDashboard(selected, (live) => {
 				live.type = id;
+				if (isTile(id)) live.entities = defaultEntities(id, $states);
 			});
 		}
 		$record();
@@ -229,7 +260,11 @@
 				openModal(() => import('$lib/Modal/EmptyConfig.svelte'), { sel: selected });
 				break;
 			default:
-				openModal(() => import('$lib/Modal/MainItemConfig.svelte'), { sel: selected });
+				if (isTile(selected?.type)) {
+					openModal(() => import('$lib/Modal/TileConfig.svelte'), { sel: selected });
+				} else {
+					openModal(() => import('$lib/Modal/MainItemConfig.svelte'), { sel: selected });
+				}
 		}
 	}
 
@@ -280,7 +315,7 @@
 		</div>
 
 		<div class="container">
-			{#each filter as { id, type, component: Component, props, style } (id)}
+			{#each filter as { id, type, description, component: Component, props, style } (id)}
 				<button
 					onclick={() => handleClick(id)}
 					animate:flip={{ duration: $motion }}
@@ -288,10 +323,16 @@
 					use:Ripple={$ripple}
 				>
 					<div class="header">
-						{type}
+						<span>{type}</span>
+						{#if description}<small>{description}</small>{/if}
 					</div>
 
-					<div class="preview" class:camera={id === 'camera'} class:button={id === 'button'}>
+					<div
+						class="preview"
+						class:camera={id === 'camera'}
+						class:button={id === 'button'}
+						class:tile={isTile(id)}
+					>
 						<Component {...props} />
 					</div>
 				</button>
@@ -331,7 +372,7 @@
 		border: 1px solid rgba(255, 255, 255, 0.2);
 		border-radius: 0.8em;
 		background-color: rgba(0, 0, 0, 0.2);
-		height: 10rem;
+		height: 11.5rem;
 		overflow: hidden;
 		outline-offset: -2px;
 	}
@@ -341,7 +382,9 @@
 		padding: 0.8em 1em 0.7em 1em;
 		color: white;
 		font-weight: 500;
-		display: inline-flex;
+		display: grid;
+		gap: 0.15rem;
+		text-align: left;
 		border-bottom: 1px solid rgba(255, 255, 255, 0.2);
 		font-size: 1rem;
 		height: min-content;
@@ -351,6 +394,25 @@
 		color: white;
 		padding: 0 1.5rem;
 		min-width: -webkit-fill-available;
+	}
+
+	small {
+		font-size: 0.78rem;
+		font-weight: 400;
+		opacity: 0.65;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.header {
+		min-width: 0;
+	}
+
+	.tile {
+		--preview-height: 6.6rem;
+		pointer-events: none;
+		align-self: center;
 	}
 
 	.search {
