@@ -28,7 +28,7 @@
 			<span class="shape"><Icon {icon} width="1.35rem" height="1.35rem" /></span>
 			<span class="text">
 				<span class="title">{title}</span>
-				<span class="subtitle">{subtitle}</span>
+				{#if subtitle}<span class="subtitle">{subtitle}</span>{/if}
 			</span>
 		</header>
 	{/if}

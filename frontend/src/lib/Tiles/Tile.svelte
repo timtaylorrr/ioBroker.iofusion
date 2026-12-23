@@ -6,6 +6,7 @@
 	import EnergyFlow from '$lib/Tiles/EnergyFlow.svelte';
 	import HeatPump from '$lib/Tiles/HeatPump.svelte';
 	import Schedule from '$lib/Tiles/Schedule.svelte';
+	import Values from '$lib/Tiles/Values.svelte';
 
 	let { sel, preview = false }: { sel: any; preview?: boolean } = $props();
 
@@ -13,7 +14,8 @@
 		ventilation: Ventilation,
 		energy_flow: EnergyFlow,
 		heat_pump: HeatPump,
-		schedule: Schedule
+		schedule: Schedule,
+		values: Values
 	};
 
 	let Body = $derived(bodies[sel?.type]);

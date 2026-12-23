@@ -13,7 +13,8 @@
 
 	let definition = $derived(TILES[sel?.type]);
 	let options = $derived($entityList(''));
-	let advanced = $state(false);
+	// svelte-ignore state_referenced_locally
+	let advanced = $state(sel?.type === 'values');
 	// bumped after "reset" and "cancel" so that the pickers show the restored values
 	let version = $state(0);
 
@@ -180,6 +181,10 @@
 	.swatches button.selected {
 		outline: 2px solid #fff;
 		outline-offset: 2px;
+	}
+
+	.label-input {
+		margin-top: 0.4rem;
 	}
 
 	.secondary {

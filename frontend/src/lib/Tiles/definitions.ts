@@ -115,6 +115,25 @@ export const TILES: Record<string, TileDefinition> = {
 	}
 };
 
+TILES.values = {
+	label: 'Mehrere Werte',
+	description: 'Zwei oder drei Werte nebeneinander, z. B. Ist und Ziel',
+	icon: 'mdi:water-thermometer',
+	fields: [
+		{
+			key: 'v1',
+			label: 'Wert 1',
+			default: stiebel('warmwasser_isttemperatur')
+		},
+		{
+			key: 'v2',
+			label: 'Wert 2',
+			default: stiebel('warmwasser_solltemperatur')
+		},
+		{ key: 'v3', label: 'Wert 3' }
+	]
+};
+
 export const isTile = (type: unknown): type is string =>
 	typeof type === 'string' && Object.hasOwn(TILES, type);
 
