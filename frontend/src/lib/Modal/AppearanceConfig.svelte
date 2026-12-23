@@ -60,6 +60,18 @@
 		$record();
 	}
 
+	const scales = [
+		{ value: 100, label: 'Normal' },
+		{ value: 120, label: 'Groß' },
+		{ value: 140, label: 'Größer' },
+		{ value: 165, label: 'Sehr groß' }
+	];
+	let uiScale = $derived($dashboard?.ui_scale ?? 100);
+	function handleScale(value: number) {
+		$dashboard.ui_scale = value;
+		$record();
+	}
+
 	let mounted = $state(false);
 	let gallery: HTMLDivElement = $state(undefined as any);
 	let buttons: { [key: number]: HTMLButtonElement } = $state({});
@@ -130,6 +142,19 @@
 			>
 				{$lang('hidden')}
 			</button>
+		</div>
+
+		<h2>Größe von Kacheln und Schrift</h2>
+		<div class="button-container">
+			{#each scales as sc (sc.value)}
+				<button
+					class:selected={uiScale === sc.value}
+					onclick={() => handleScale(sc.value)}
+					use:Ripple={$ripple}
+				>
+					{sc.label}
+				</button>
+			{/each}
 		</div>
 
 		<h1 style:margin-top="1.9rem">{$lang('theme')}</h1>

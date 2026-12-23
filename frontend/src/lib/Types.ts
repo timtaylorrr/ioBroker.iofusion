@@ -32,6 +32,7 @@ export interface Dashboard {
 	hide_views?: boolean;
 	hide_sidebar?: boolean;
 	sidebarWidth?: number;
+	ui_scale?: number;
 }
 
 export interface Views {

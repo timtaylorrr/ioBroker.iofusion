@@ -1,8 +1,12 @@
 {
 	"common": {
 		"name": "iofusion",
-		"version": "0.6.0",
+		"version": "0.7.0",
 		"news": {
+			"0.7.0": {
+				"en": "Size setting for tiles and text (Edit UI > Appearance)",
+				"de": "Einstellung für die Größe von Kacheln und Schrift (UI bearbeiten > Aussehen)"
+			},
 			"0.6.0": {
 				"en": "Option to make all data points selectable (like Home Assistant)",
 				"de": "Option: alle Datenpunkte auswählbar machen (wie bei Home Assistant)"
