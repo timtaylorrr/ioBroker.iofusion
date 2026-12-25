@@ -94,3 +94,11 @@ test('exposeAll makes role-less states selectable but keeps them out of the stri
 	assert.ok(all.get('sensor.x_0_wert'));
 	assert.ok(all.get('sensor.x_0_text'));
 });
+
+test('exposeAll: a mixed state that holds true/false reads as on/off', () => {
+	const list = [{ id: 'javascript.0.Debo_iot', obj: { type: 'state', common: { name: 'Debo_iot', role: 'state', type: 'mixed' } } }];
+	const entry = buildRegistry(list, { exposeAll: true }).get('sensor.javascript_0_debo_iot');
+	assert.ok(entry);
+	assert.strictEqual(compressedEntity(entry, { val: true }).s, 'on');
+	assert.strictEqual(compressedEntity(entry, { val: false }).s, 'off');
+});
