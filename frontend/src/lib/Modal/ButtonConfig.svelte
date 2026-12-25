@@ -45,6 +45,9 @@
 	let color = $state(sel?.color);
 	let icon = $state(sel?.icon);
 	let stateOverride = $state(sel?.state);
+	let statusEntityId = $derived(sel?.status_entity_id);
+	let stateOnText = $state(sel?.state_on_text);
+	let stateOffText = $state(sel?.state_off_text);
 	let computedIcon = $state<string>();
 	// Reflect the effective runtime value, not just the explicit setting,
 	// so the Yes/No selection matches how the button actually behaves
@@ -286,6 +289,56 @@
 				<Icon icon="ph:brackets-curly-bold" height="none" /></button
 			>
 		</div>
+
+		<!-- ioFusion: status from another object and own texts -->
+		<h2>Status aus anderem Objekt</h2>
+		<div style="display: flex; gap: 0.8rem;">
+			<div class="full-width">
+				<Select
+					{options}
+					placeholder="Wie die Kachel selbst"
+					value={statusEntityId}
+					onchange={(event) => {
+						if (event === null) return;
+						set('status_entity_id', event);
+					}}
+					computeIcons={true}
+				/>
+			</div>
+			{#if statusEntityId}
+				<button
+					class="icon-gallery"
+					style:padding="0.85rem"
+					title="Zurücksetzen"
+					onclick={() => set('status_entity_id')}
+					use:Ripple={$ripple}
+				>
+					<Icon icon="mdi:close" height="none" />
+				</button>
+			{/if}
+		</div>
+
+		<h2>Text bei Ein / Geöffnet</h2>
+		<input
+			class="input"
+			type="text"
+			placeholder="z. B. Geöffnet"
+			autocomplete="off"
+			spellcheck="false"
+			bind:value={stateOnText}
+			onchange={(event) => set('state_on_text', event)}
+		/>
+
+		<h2>Text bei Aus / Geschlossen</h2>
+		<input
+			class="input"
+			type="text"
+			placeholder="z. B. Geschlossen"
+			autocomplete="off"
+			spellcheck="false"
+			bind:value={stateOffText}
+			onchange={(event) => set('state_off_text', event)}
+		/>
 
 		<h2>
 			{$lang('icon')}

@@ -46,6 +46,12 @@
 	let more_info = $derived(sel?.more_info);
 
 	let entity: HassEntity = $state(undefined as any);
+
+	// ioFusion: status from another object (e.g. "Garagentor hinten Status") and own texts for on / off
+	let statusEntity = $derived(sel?.status_entity_id ? $states?.[sel.status_entity_id] : undefined);
+	let statusKnown = $derived(
+		statusEntity ? !['unavailable', 'unknown'].includes(statusEntity.state) : undefined
+	);
 	let contentWidth: number = $state(0);
 	let container: HTMLDivElement = $state(undefined as any);
 	let loading: boolean = $state(false);
@@ -132,7 +138,10 @@
 	let image = $derived(icon?.includes('.'));
 
 	$effect(() => {
-		if (optimisticStateOn !== null) {
+		if (statusEntity) {
+			// the status object decides how the tile looks (a tap is only a command, not the state)
+			stateOn = $onStates?.includes(statusEntity.state?.toLocaleLowerCase());
+		} else if (optimisticStateOn !== null) {
 			// Use optimistic state if available
 			stateOn = optimisticStateOn;
 		} else if (sel?.template?.set_state && template?.set_state?.output) {
@@ -150,6 +159,15 @@
 			// default
 			stateOn = $onStates?.includes(entity?.state?.toLocaleLowerCase());
 		}
+	});
+
+	/** own text for on / off, only when the state is known */
+	let customState = $derived.by(() => {
+		const text = stateOn ? sel?.state_on_text : sel?.state_off_text;
+		if (!text) return undefined;
+		const current = statusEntity || entity;
+		if (!current || ['unavailable', 'unknown'].includes(current.state)) return undefined;
+		return text;
 	});
 
 	/**
@@ -896,8 +914,8 @@
 		<div class="state" data-state={stateOn && !(hasCtrl && !$editMode)} data-display-only={isDisplayOnly}>
 			{#if marquee}
 				<div style="width: min-content;" bind:clientWidth={contentWidth}>
-					{#if sel?.state || (sel?.template?.state && template?.state?.output)}
-						{@html sel?.state || template?.state?.output}
+					{#if sel?.state || customState || (sel?.template?.state && template?.state?.output)}
+						{@html sel?.state || customState || template?.state?.output}
 					{:else if sel?.template?.set_state && template?.set_state?.output}
 						{@html sel?.template?.set_state && $lang(template?.set_state?.output)}
 					{:else}
@@ -906,8 +924,8 @@
 				</div>
 			{:else}
 				<div style="overflow: hidden; text-overflow: ellipsis;">
-					{#if sel?.state || (sel?.template?.state && template?.state?.output)}
-						{@html sel?.state || template?.state?.output}
+					{#if sel?.state || customState || (sel?.template?.state && template?.state?.output)}
+						{@html sel?.state || customState || template?.state?.output}
 					{:else if sel?.template?.set_state && template?.set_state?.output}
 						{@html sel?.template?.set_state && $lang(template?.set_state?.output)}
 					{:else}

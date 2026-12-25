@@ -91,6 +91,9 @@ export interface EmptyItem {
 
 export interface ButtonItem {
 	tile_size?: string;
+	status_entity_id?: string;
+	state_on_text?: string;
+	state_off_text?: string;
 	mobile_order?: number;
 	alert?: {
 		entity?: string;

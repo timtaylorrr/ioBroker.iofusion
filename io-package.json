@@ -1,8 +1,12 @@
 {
 	"common": {
 		"name": "iofusion",
-		"version": "0.8.0",
+		"version": "0.8.1",
 		"news": {
+			"0.8.1": {
+				"en": "Buttons: status from another object and own texts for on/off (e.g. open/closed)",
+				"de": "Buttons: Status aus einem anderen Objekt und eigene Texte für Ein/Aus (z. B. Geöffnet/Geschlossen)"
+			},
 			"0.8.0": {
 				"en": "Merge of 0.7.0 tiles with a global size setting for tiles and text (Edit UI > Appearance)",
 				"de": "Zusammenführung von 0.7.0 mit einer globalen Einstellung für die Größe von Kacheln und Schrift (UI bearbeiten > Aussehen)"
