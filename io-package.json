@@ -1,8 +1,12 @@
 {
 	"common": {
 		"name": "iofusion",
-		"version": "0.12.0",
+		"version": "0.12.1",
 		"news": {
+			"0.12.1": {
+				"en": "Camera: the log shows what the camera answered when it sends no image",
+				"de": "Kamera: das Log zeigt, was die Kamera geantwortet hat, wenn sie kein Bild liefert"
+			},
 			"0.12.0": {
 				"en": "All objects are always available in the picker; only the areas in the list (and everything used in the dashboard) update live. WebSocket compression.",
 				"de": "Alle Objekte sind immer in der Auswahl verfügbar; live aktualisiert werden nur die Bereiche der Liste und alles, was im Dashboard benutzt wird. WebSocket-Kompression."
