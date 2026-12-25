@@ -1,8 +1,12 @@
 {
 	"common": {
 		"name": "iofusion",
-		"version": "0.12.1",
+		"version": "0.12.2",
 		"news": {
+			"0.12.2": {
+				"en": "Camera: Reolink answer \"invalid user\" is treated as a refused login (pause instead of retrying)",
+				"de": "Kamera: Reolink-Antwort \"invalid user\" gilt als abgelehnte Anmeldung (Pause statt ständiger Wiederholung)"
+			},
 			"0.12.1": {
 				"en": "Camera: a picture with a wrong content type (some Reolink firmware) is now shown; the log shows what the camera answered when it sends no image",
 				"de": "Kamera: ein Bild mit falschem Inhaltstyp (manche Reolink-Firmware) wird jetzt angezeigt; das Log zeigt, was die Kamera geantwortet hat, wenn sie kein Bild liefert"

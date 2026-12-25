@@ -107,3 +107,22 @@ test('camera proxy: a JPEG with a wrong content type is still shown, a JSON erro
 	assert.notStrictEqual(bad.status, 200);
 	assert.ok(warnings.some((w) => w.includes('max session')), warnings.join('|'));
 });
+
+test('camera proxy: Reolink "invalid user" counts as a refused login (pause, no hammering)', async (t) => {
+	let hits = 0;
+	const camera = http.createServer((req, res) => {
+		hits++;
+		res.writeHead(200, { 'Content-Type': 'text/html' });
+		res.end('[{"cmd":"Snap","code":1,"error":{"detail":"invalid user","rspCode":-27}}]');
+	});
+	await new Promise((r) => camera.listen(0, '127.0.0.1', r));
+	const cameras = createCameras({ camera1Name: 'Garage', camera1Url: `http://127.0.0.1:${camera.address().port}/x` }, { warn() {} });
+	const proxy = http.createServer((req, res) => cameras.handle(req, res));
+	await new Promise((r) => proxy.listen(0, '127.0.0.1', r));
+	t.after(() => (camera.close(), proxy.close()));
+	const url = `http://127.0.0.1:${proxy.address().port}/api/camera_proxy/camera.garage`;
+	await fetch(`${url}?v=1`);
+	await fetch(`${url}?v=2`);
+	await fetch(`${url}?v=3`);
+	assert.strictEqual(hits, 1);
+});
