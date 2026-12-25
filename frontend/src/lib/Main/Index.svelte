@@ -579,6 +579,8 @@
 
 	.item {
 		position: relative;
+		/* the tile's own layers (handle, controls) stay below modals */
+		isolation: isolate;
 		border-radius: 0.65rem;
 		min-width: 0;
 	}

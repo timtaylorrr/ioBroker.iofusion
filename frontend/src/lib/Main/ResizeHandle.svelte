@@ -92,7 +92,7 @@
 		background: rgba(0, 0, 0, 0.55);
 		cursor: nwse-resize;
 		touch-action: none;
-		z-index: 5;
+		z-index: 20;
 	}
 
 	.label {

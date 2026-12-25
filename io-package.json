@@ -1,8 +1,12 @@
 {
 	"common": {
 		"name": "iofusion",
-		"version": "0.9.0",
+		"version": "0.9.1",
 		"news": {
+			"0.9.1": {
+				"en": "Fix: resize handles no longer show through dialogs",
+				"de": "Fehlerbehebung: Größen-Griffe scheinen nicht mehr durch Dialoge"
+			},
 			"0.9.0": {
 				"en": "Free tile size (drag the corner or type columns/rows), alignment per section (left/center/right/spread)",
 				"de": "Freie Kachelgröße (an der Ecke ziehen oder Spalten/Zeilen eintragen), Ausrichtung pro Abschnitt (links/Mitte/rechts/verteilt)"
