@@ -76,3 +76,34 @@ test('Reolink gets its login as parameters, other cameras keep their URL', () =>
 	const hik = new URL('http://cam/ISAPI/Streaming/channels/101/picture');
 	assert.strictEqual(requestUrl({ ...login, url: hik }), hik);
 });
+
+test('camera proxy: a JPEG with a wrong content type is still shown, a JSON error is not', async (t) => {
+	const jpeg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]);
+	let mode = 'jpeg';
+	const camera = http.createServer((req, res) => {
+		if (mode === 'jpeg') {
+			res.writeHead(200, { 'Content-Type': 'application/octet-stream' });
+			return res.end(jpeg);
+		}
+		res.writeHead(200, { 'Content-Type': 'text/html' });
+		res.end('[{"cmd":"Snap","code":1,"error":{"detail":"max session","rspCode":-5}}]');
+	});
+	await new Promise((r) => camera.listen(0, '127.0.0.1', r));
+	const warnings = [];
+	const cameras = createCameras({ camera1Name: 'Garage', camera1Url: `http://127.0.0.1:${camera.address().port}/x` }, { warn: (m) => warnings.push(m) });
+	const proxy = http.createServer((req, res) => cameras.handle(req, res));
+	await new Promise((r) => proxy.listen(0, '127.0.0.1', r));
+	t.after(() => (camera.close(), proxy.close()));
+	const url = `http://127.0.0.1:${proxy.address().port}/api/camera_proxy/camera.garage`;
+
+	const ok = await fetch(`${url}?v=1`);
+	assert.strictEqual(ok.status, 200);
+	assert.strictEqual(ok.headers.get('content-type'), 'image/jpeg');
+	assert.deepStrictEqual(Buffer.from(await ok.arrayBuffer()), jpeg);
+
+	mode = 'json';
+	await new Promise((r) => setTimeout(r, 1000)); // cache of the last picture
+	const bad = await fetch(`${url}?v=2`);
+	assert.notStrictEqual(bad.status, 200);
+	assert.ok(warnings.some((w) => w.includes('max session')), warnings.join('|'));
+});
