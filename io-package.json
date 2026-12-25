@@ -1,8 +1,12 @@
 {
 	"common": {
 		"name": "iofusion",
-		"version": "0.11.0",
+		"version": "0.12.0",
 		"news": {
+			"0.12.0": {
+				"en": "All objects are always available in the picker; only the areas in the list (and everything used in the dashboard) update live. WebSocket compression.",
+				"de": "Alle Objekte sind immer in der Auswahl verfügbar; live aktualisiert werden nur die Bereiche der Liste und alles, was im Dashboard benutzt wird. WebSocket-Kompression."
+			},
 			"0.11.0": {
 				"en": "Bedienung: size setting only applies outside edit mode; button dialog reorganised and German texts completed; section header with one alignment menu and two-step delete; bigger resize handle; clearer unsaved-changes dialog",
 				"de": "Bedienung: Größen-Einstellung wirkt nur außerhalb des Bearbeitens; Button-Dialog neu geordnet und deutsche Texte ergänzt; Abschnittskopf mit einem Anordnungs-Menü und Löschen mit Rückfrage; größerer Größen-Griff; klarerer Dialog bei ungespeicherten Änderungen"

@@ -1,5 +1,6 @@
 'use strict';
 
+const fs = require('node:fs');
 const path = require('node:path');
 const utils = require('@iobroker/adapter-core');
 const { Bridge } = require('./lib/bridge');
@@ -42,10 +43,15 @@ class IoFusion extends utils.Adapter {
 		const relevant = obj ? obj.type === 'state' : this.bridge.byIobId.has(id);
 		if (!relevant) return;
 		if (obj && id.startsWith('system.')) return;
-		clearTimeout(this.refreshTimer);
-		this.refreshTimer = setTimeout(() => {
+		// objects of live areas react quickly, all others (picker only) at most every 2 minutes
+		const urgent = this.matches?.(id) || this.bridge.live.size === 0;
+		const timer = urgent ? 'refreshTimer' : 'slowRefreshTimer';
+		if (!urgent && this.slowRefreshTimer) return;
+		clearTimeout(this[timer]);
+		this[timer] = setTimeout(() => {
+			this[timer] = undefined;
 			this.bridge.refresh().catch((error) => this.log.warn(`ioFusion: refresh failed: ${error?.message || error}`));
-		}, 3000);
+		}, urgent ? 3000 : 120000);
 	}
 
 	/** enum.rooms / enum.functions as [{id, name, members}] */
@@ -126,7 +132,7 @@ class IoFusion extends utils.Adapter {
 	async onReady() {
 		this.setState('info.connection', false, true);
 		const { port, bind, include, invertCover, exposeAll, authEnabled, username, password, historyInstance } = this.config;
-		const matches = makeFilter(include);
+		const matches = (this.matches = makeFilter(include));
 		const own = `${this.namespace}.`;
 
 		const iob = (this.iob = {
@@ -134,7 +140,7 @@ class IoFusion extends utils.Adapter {
 				const view = await this.getObjectViewAsync('system', 'state', {});
 				const objects = (view?.rows || [])
 					.map((row) => ({ id: row.id, obj: row.value }))
-					.filter(({ id }) => !id.startsWith('system.') && !id.startsWith(own) && matches(id));
+					.filter(({ id }) => !id.startsWith('system.') && !id.startsWith(own));
 				const states = await this.getForeignStatesAsync('*');
 				return objects.map((o) => ({ ...o, state: states?.[o.id] ?? null }));
 			},
@@ -157,6 +163,14 @@ class IoFusion extends utils.Adapter {
 			cameras,
 			invertCover,
 			exposeAll,
+			isLive: matches,
+			referenced: () => {
+				try {
+					return fs.readFileSync(path.join(this.dataDir, 'dashboard.yaml'), 'utf8');
+				} catch {
+					return '';
+				}
+			},
 			log: this.log,
 			config: { latitude: this.latitude, longitude: this.longitude, language: this.language }
 		});
@@ -211,6 +225,7 @@ class IoFusion extends utils.Adapter {
 	onUnload(callback) {
 		try {
 			clearTimeout(this.refreshTimer);
+			clearTimeout(this.slowRefreshTimer);
 			this.bridge?.close();
 			this.server?.close();
 			this.setState('info.connection', false, true);

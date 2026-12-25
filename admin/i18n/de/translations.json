@@ -1,7 +1,7 @@
 {
 	"Port": "Port",
 	"Bind address": "Bind-Adresse",
-	"Exposed state IDs (comma separated, * as wildcard)": "Freigegebene State-IDs (Komma-getrennt, * als Platzhalter)",
+	"Exposed state IDs (comma separated, * as wildcard)": "Live aktualisierte State-IDs (Komma-getrennt, * als Platzhalter). Alle anderen Objekte bleiben auswählbar, zeigen aber erst Live-Werte, wenn sie im Dashboard benutzt werden",
 	"History instance for graphs": "History-Instanz für Graphen",
 	"Instance of a history adapter, e.g. history.0, influxdb.0 or sql.0. States need history enabled there. Empty = no graphs.": "Instanz eines History-Adapters, z. B. history.0, influxdb.0 oder sql.0. Die States brauchen dort aktivierten Verlauf. Leer = keine Graphen.",
 	"Require login": "Anmeldung verlangen",

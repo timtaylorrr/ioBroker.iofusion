@@ -1,7 +1,7 @@
 {
 	"Port": "Port",
 	"Bind address": "Bind address",
-	"Exposed state IDs (comma separated, * as wildcard)": "Exposed state IDs (comma separated, * as wildcard)",
+	"Exposed state IDs (comma separated, * as wildcard)": "Live-updated state IDs (comma separated, * as wildcard). All other objects stay selectable but show no live values until used in the dashboard",
 	"History instance for graphs": "History instance for graphs",
 	"Instance of a history adapter, e.g. history.0, influxdb.0 or sql.0. States need history enabled there. Empty = no graphs.": "Instance of a history adapter, e.g. history.0, influxdb.0 or sql.0. States need history enabled there. Empty = no graphs.",
 	"Require login": "Require login",
