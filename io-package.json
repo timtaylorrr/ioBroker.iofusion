@@ -1,8 +1,12 @@
 {
 	"common": {
 		"name": "iofusion",
-		"version": "0.12.2",
+		"version": "0.12.3",
 		"news": {
+			"0.12.3": {
+				"en": "Reolink: special characters such as ! in the password are no longer percent-encoded (the camera refused them)",
+				"de": "Reolink: Sonderzeichen wie ! im Passwort werden nicht mehr prozentkodiert (die Kamera lehnte sie ab)"
+			},
 			"0.12.2": {
 				"en": "Camera: Reolink answer \"invalid user\" is treated as a refused login (pause instead of retrying)",
 				"de": "Kamera: Reolink-Antwort \"invalid user\" gilt als abgelehnte Anmeldung (Pause statt ständiger Wiederholung)"

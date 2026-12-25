@@ -73,6 +73,9 @@ test('Reolink gets its login as parameters, other cameras keep their URL', () =>
 	const reolink = requestUrl({ ...login, url: new URL('http://cam/cgi-bin/api.cgi?cmd=Snap&channel=0') });
 	assert.strictEqual(reolink.searchParams.get('password'), 'p&w');
 	assert.ok(reolink.searchParams.get('rs'));
+	const special = requestUrl({ user: 'admin', password: '!Qu*i(n)x&y', url: new URL('http://cam/cgi-bin/api.cgi?cmd=Snap&channel=0') });
+	assert.ok(special.href.includes('password=!Qu*i(n)x%26y&'), special.href);
+	assert.strictEqual(special.searchParams.get('password'), '!Qu*i(n)x&y');
 	const hik = new URL('http://cam/ISAPI/Streaming/channels/101/picture');
 	assert.strictEqual(requestUrl({ ...login, url: hik }), hik);
 });
