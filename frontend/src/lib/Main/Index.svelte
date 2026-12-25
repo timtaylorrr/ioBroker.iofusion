@@ -1,4 +1,6 @@
 <script lang="ts">
+	import ResizeHandle from '$lib/Main/ResizeHandle.svelte';
+	import { ALIGN_CSS, rowsToRem } from '$lib/Tiles/definitions';
 	import { editMode, motion, record, dragging, itemHeight, states, dashboard } from '$lib/Stores';
 	import { onMount, tick } from 'svelte';
 	import { onDndReceive, sortable, type DndReceiveDetail } from '$lib/Actions/sortable';
@@ -91,8 +93,15 @@
 		return true;
 	}
 
-	function sectionStyles(sectionType: string, editMode: boolean, motion: number, empty: boolean) {
+	function sectionStyles(
+		sectionType: string,
+		editMode: boolean,
+		motion: number,
+		empty: boolean,
+		align?: string
+	) {
 		return `
+			justify-content: ${ALIGN_CSS[align ?? ''] ?? 'start'};
 			min-height: ${sectionType === 'scenes' ? '4.8rem' : `${$itemHeight}px`};
 			background-color: ${empty ? 'rgba(255, 190, 10, 0.25)' : sectionType === 'scenes' ? 'rgba(0, 0, 0, 0.125)' : 'transparent'};
 			outline: ${empty ? '2px dashed #ffc107' : 'none'};
@@ -102,7 +111,13 @@
     `;
 	}
 
-	function itemStyles(type: string, size?: string, mobileOrder?: number) {
+	function itemStyles(
+		type: string,
+		size?: string,
+		mobileOrder?: number,
+		cols?: number,
+		rows?: number
+	) {
 		const large = [
 			'conditional_media',
 			'picture_elements',
@@ -110,10 +125,16 @@
 			'spotify_player_large',
 			'entities'
 		];
-		const span = large.includes(type) ? { column: 2, row: 4 } : gridSpan(type, size);
+		const span = { ...(large.includes(type) ? { column: 2, row: 4 } : gridSpan(type, size)) };
+		// free size (dragged or typed): columns and rows of the grid
+		if (type !== 'chips' && Number(cols) >= 1) span.column = Math.min(12, Math.round(Number(cols)));
+		if (Number(rows) >= 1) span.row = Math.min(12, Math.round(Number(rows)));
+		const minHeight =
+			Number(rows) >= 1 ? `min-height: ${rowsToRem(span.row)};` : '';
 		return `
 			grid-column: ${type === 'chips' ? '1 / -1' : `span ${span.column}`};
 			grid-row: span ${span.row};
+			${minHeight}
 			display: ${type ? '' : 'none'};
 			--mobile-order: ${mobileOrder || 500};
     `;
@@ -239,7 +260,7 @@
 											<SectionHeader {view} section={nestedSection} />
 											<div
 												class="items"
-												style={sectionStyles(stackSection?.type, $editMode, $motion, empty)}
+												style={sectionStyles(stackSection?.type, $editMode, $motion, empty, nestedSection?.align)}
 												use:sortable={{
 													group: 'item',
 													animation: $motion,
@@ -279,11 +300,12 @@
 														data-id={item?.id}
 														class="item"
 														tabindex="-1"
-														style={itemStyles(item?.type, item?.tile_size, item?.mobile_order)}
+														style={itemStyles(item?.type, item?.tile_size, item?.mobile_order, item?.tile_cols, item?.tile_rows)}
 														data-type={item?.type}
 														data-size={item?.tile_size}
 													>
 														<Content {item} sectionName={nestedSection?.name} />
+														<ResizeHandle {item} />
 													</div>
 												{/each}
 											</div>
@@ -296,7 +318,7 @@
 								<SectionHeader {view} section={stackSection} />
 								<div
 									class="items"
-									style={sectionStyles(section?.type, $editMode, $motion, empty)}
+									style={sectionStyles(section?.type, $editMode, $motion, empty, stackSection?.align)}
 									use:sortable={{
 										group: 'item',
 										animation: $motion,
@@ -324,11 +346,12 @@
 											data-id={item?.id}
 											class="item"
 											tabindex="-1"
-											style={itemStyles(item?.type, item?.tile_size, item?.mobile_order)}
+											style={itemStyles(item?.type, item?.tile_size, item?.mobile_order, item?.tile_cols, item?.tile_rows)}
 											data-type={item?.type}
 											data-size={item?.tile_size}
 										>
 											<Content {item} sectionName={stackSection?.name} />
+											<ResizeHandle {item} />
 										</div>
 									{/each}
 								</div>
@@ -383,7 +406,7 @@
 							<SectionHeader {view} section={stackSection} />
 							<div
 								class="items"
-								style={sectionStyles(section?.type, $editMode, $motion, empty)}
+								style={sectionStyles(section?.type, $editMode, $motion, empty, stackSection?.align)}
 								use:sortable={{
 									group: 'item',
 									animation: $motion,
@@ -409,11 +432,12 @@
 										data-id={item?.id}
 										class="item"
 										tabindex="-1"
-										style={itemStyles(item?.type, item?.tile_size, item?.mobile_order)}
+										style={itemStyles(item?.type, item?.tile_size, item?.mobile_order, item?.tile_cols, item?.tile_rows)}
 										data-type={item?.type}
 										data-size={item?.tile_size}
 									>
 										<Content {item} sectionName={stackSection?.name} />
+										<ResizeHandle {item} />
 									</div>
 								{/each}
 							</div>
@@ -427,7 +451,7 @@
 				<SectionHeader {view} {section} />
 				<div
 					class="scenes"
-					style={sectionStyles(section?.type, $editMode, $motion, empty)}
+					style={sectionStyles(section?.type, $editMode, $motion, empty, section?.align)}
 					use:sortable={{
 						group: 'item',
 						animation: $motion,
@@ -465,7 +489,7 @@
 
 				<div
 					class="items"
-					style={sectionStyles(section?.type, $editMode, $motion, empty)}
+					style={sectionStyles(section?.type, $editMode, $motion, empty, section?.align)}
 					use:sortable={{
 						group: 'item',
 						animation: $motion,
@@ -489,11 +513,12 @@
 							data-id={item?.id}
 							class="item"
 							tabindex="-1"
-							style={itemStyles(item?.type, item?.tile_size, item?.mobile_order)}
+							style={itemStyles(item?.type, item?.tile_size, item?.mobile_order, item?.tile_cols, item?.tile_rows)}
 							data-type={item?.type}
 							data-size={item?.tile_size}
 						>
 							<Content {item} sectionName={section?.name} />
+							<ResizeHandle {item} />
 						</div>
 					{/each}
 				</div>

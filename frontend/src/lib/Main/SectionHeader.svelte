@@ -3,6 +3,7 @@
 	import DragIndicator from '$lib/Main/DragIndicator.svelte';
 	import DeleteButton from '$lib/Main/DeleteButton.svelte';
 	import VisibilitySectionButton from '$lib/Main/VisibilitySectionButton.svelte';
+	import AlignButtons from '$lib/Main/AlignButtons.svelte';
 	import SectionTitle from '$lib/Main/SectionTitle.svelte';
 	import { slide } from 'svelte/transition';
 
@@ -30,6 +31,7 @@
 
 		{#if $editMode}
 			<div class="right">
+				<AlignButtons {section} />
 				<DragIndicator />
 
 				<VisibilitySectionButton {section} />

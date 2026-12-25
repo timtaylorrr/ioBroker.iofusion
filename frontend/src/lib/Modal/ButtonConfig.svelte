@@ -1,4 +1,5 @@
 <script lang="ts">
+	import SizeFields from '$lib/Modal/SizeFields.svelte';
 	import MobileOrder from '$lib/Tiles/MobileOrder.svelte';
 	import AlertConfig from '$lib/Tiles/AlertConfig.svelte';
 	import { BUTTON_SIZES } from '$lib/Tiles/definitions';
@@ -479,6 +480,10 @@
 					</button>
 				{/each}
 			</div>
+		{/if}
+
+		{#if !$dashboard?.sidebar?.some((item: any) => item?.id === sel?.id)}
+			<SizeFields {sel} {set} />
 		{/if}
 
 		{#if variantOptions.length && !displayOnly}

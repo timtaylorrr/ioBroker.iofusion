@@ -205,3 +205,17 @@ export const ICONS = [
 	'mdi:lightning-bolt',
 	'mdi:calendar-clock'
 ];
+
+/** alignment of the tiles inside a section (justify-content of the grid) */
+export const ALIGN_CSS: Record<string, string> = {
+	'': 'start',
+	start: 'start',
+	center: 'center',
+	end: 'end',
+	between: 'space-between'
+};
+
+/** height of a tile that spans `rows` grid rows (one row is about 3.85rem, gap 0.4rem) */
+export function rowsToRem(rows: number): string {
+	return `calc(${rows} * 3.85rem + ${rows - 1} * 0.4rem)`;
+}

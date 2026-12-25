@@ -1,4 +1,5 @@
 <script lang="ts">
+	import SizeFields from '$lib/Modal/SizeFields.svelte';
 	import { entityList, ripple, states, updateDashboard } from '$lib/Stores';
 	import { closeModal } from '$lib/Modals';
 	import Select from '$lib/Components/Select.svelte';
@@ -79,6 +80,8 @@
 				</button>
 			{/each}
 		</div>
+
+		<SizeFields {sel} {set} />
 
 		<h2>Farbe</h2>
 

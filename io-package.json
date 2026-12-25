@@ -1,8 +1,12 @@
 {
 	"common": {
 		"name": "iofusion",
-		"version": "0.8.1",
+		"version": "0.9.0",
 		"news": {
+			"0.9.0": {
+				"en": "Free tile size (drag the corner or type columns/rows), alignment per section (left/center/right/spread)",
+				"de": "Freie Kachelgröße (an der Ecke ziehen oder Spalten/Zeilen eintragen), Ausrichtung pro Abschnitt (links/Mitte/rechts/verteilt)"
+			},
 			"0.8.1": {
 				"en": "Buttons: status from another object and own texts for on/off (e.g. open/closed)",
 				"de": "Buttons: Status aus einem anderen Objekt und eigene Texte für Ein/Aus (z. B. Geöffnet/Geschlossen)"

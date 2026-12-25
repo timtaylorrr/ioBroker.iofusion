@@ -49,6 +49,7 @@ export type Item =
 export interface Section {
 	id?: number;
 	name?: string;
+	align?: string;
 	items?: Item[];
 	visibility?: {
 		conditions?: Condition[];
@@ -91,6 +92,8 @@ export interface EmptyItem {
 
 export interface ButtonItem {
 	tile_size?: string;
+	tile_cols?: number;
+	tile_rows?: number;
 	status_entity_id?: string;
 	state_on_text?: string;
 	state_off_text?: string;
