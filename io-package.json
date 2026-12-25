@@ -1,8 +1,12 @@
 {
 	"common": {
 		"name": "iofusion",
-		"version": "0.9.1",
+		"version": "0.10.0",
 		"news": {
+			"0.10.0": {
+				"en": "Sidebar: new items Heading (text, size, alignment, color) and Button (same tile as in the main area)",
+				"de": "Seitenleiste: neue Objekte Überschrift (Text, Größe, Ausrichtung, Farbe) und Button (gleiche Kachel wie im Hauptbereich)"
+			},
 			"0.9.1": {
 				"en": "Fix: resize handles no longer show through dialogs",
 				"de": "Fehlerbehebung: Größen-Griffe scheinen nicht mehr durch Dialoge"

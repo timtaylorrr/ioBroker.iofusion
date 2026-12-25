@@ -201,7 +201,9 @@ export type SidebarItem = BarItem &
 	TimeItem &
 	WeatherItem &
 	WeatherForecastItem &
-	DividerItem;
+	DividerItem &
+	HeadingItem &
+	SidebarButtonItem;
 
 export interface BarItem {
 	type?: string;
@@ -271,6 +273,26 @@ export interface ImageItem {
 	id?: number;
 	entity_id?: string;
 	url?: string;
+	hide_mobile?: boolean;
+}
+
+export interface SidebarButtonItem {
+	entity_id?: string;
+	name?: string;
+	icon?: string;
+	status_entity_id?: string;
+	state_on_text?: string;
+	state_off_text?: string;
+	variant?: string;
+}
+
+export interface HeadingItem {
+	type?: string;
+	id?: number;
+	text?: string;
+	size?: string;
+	align?: string;
+	color?: string;
 	hide_mobile?: boolean;
 }
 

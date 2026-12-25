@@ -14,11 +14,13 @@
 	let importedComponents: (string | undefined)[] = [];
 
 	let Bar: Component<any> = $state(undefined as any);
+	let ButtonTile: Component<any> = $state(undefined as any);
 	let Camera: Component<any> = $state(undefined as any);
 	let Configure: Component<any> = $state(undefined as any);
 	let Date: Component<any> = $state(undefined as any);
 	let Divider: Component<any> = $state(undefined as any);
 	let Graph: Component<any> = $state(undefined as any);
+	let Heading: Component<any> = $state(undefined as any);
 	let History: Component<any> = $state(undefined as any);
 	let Iframe: Component<any> = $state(undefined as any);
 	let Image: Component<any> = $state(undefined as any);
@@ -34,11 +36,13 @@
 
 	const imports = {
 		bar: () => import('$lib/Sidebar/Bar.svelte').then((c) => (Bar = c.default)),
+		button: () => import('$lib/Main/Button.svelte').then((c) => (ButtonTile = c.default)),
 		camera: () => import('$lib/Sidebar/Camera.svelte').then((c) => (Camera = c.default)),
 		configure: () => import('$lib/Sidebar/Configure.svelte').then((c) => (Configure = c.default)),
 		date: () => import('$lib/Sidebar/Date.svelte').then((c) => (Date = c.default)),
 		divider: () => import('$lib/Sidebar/Divider.svelte').then((c) => (Divider = c.default)),
 		graph: () => import('$lib/Sidebar/Graph.svelte').then((c) => (Graph = c.default)),
+		heading: () => import('$lib/Sidebar/Heading.svelte').then((c) => (Heading = c.default)),
 		history: () => import('$lib/Sidebar/History.svelte').then((c) => (History = c.default)),
 		iframe: () => import('$lib/Sidebar/Iframe.svelte').then((c) => (Iframe = c.default)),
 		image: () => import('$lib/Sidebar/Image.svelte').then((c) => (Image = c.default)),
@@ -88,12 +92,16 @@
 		if ($editMode && sel) {
 			if (sel?.type === 'bar') {
 				openModal(() => import('$lib/Modal/BarConfig.svelte'), { sel });
+			} else if (sel?.type === 'button') {
+				openModal(() => import('$lib/Modal/ButtonConfig.svelte'), { sel });
 			} else if (sel?.type === 'camera') {
 				openModal(() => import('$lib/Modal/CameraConfig.svelte'), { sel });
 			} else if (sel?.type === 'date') {
 				openModal(() => import('$lib/Modal/DateConfig.svelte'), { sel });
 			} else if (sel?.type === 'divider') {
 				openModal(() => import('$lib/Modal/DividerConfig.svelte'), { sel });
+			} else if (sel?.type === 'heading') {
+				openModal(() => import('$lib/Modal/HeadingConfig.svelte'), { sel });
 			} else if (sel?.type === 'graph') {
 				openModal(() => import('$lib/Modal/GraphConfig.svelte'), { sel });
 			} else if (sel?.type === 'history') {
@@ -221,6 +229,7 @@
 					data-id={item.id}
 					class="sidebar_edit_mode"
 					style:display={item?.type === 'divider' ||
+					item?.type === 'button' ||
 					item?.type === 'date' ||
 					item?.type === 'camera' ||
 					item?.type === 'time' ||
@@ -234,6 +243,20 @@
 						<button onclick={() => handleClick(item?.id)}>
 							<Bar entity_id={item?.entity_id} name={item?.name} math={item?.math} id={item?.id} />
 						</button>
+
+						<!-- BUTTON (same tile as in the main area) -->
+					{:else if ButtonTile && item?.type === 'button' && !hide_mobile}
+						<div
+							class="sidebar-button"
+							onclick={() => handleClick(item?.id)}
+							onkeydown={(e) => e.key === 'Enter' && handleClick(item?.id)}
+							role="button"
+							tabindex="0"
+						>
+							<div style:pointer-events={$editMode ? 'none' : undefined}>
+								<ButtonTile sel={item} />
+							</div>
+						</div>
 
 						<!-- CAMERA -->
 					{:else if Camera && item?.type === 'camera' && !hide_mobile}
@@ -262,6 +285,17 @@
 					{:else if Divider && item?.type === 'divider' && !hide_mobile}
 						<button onclick={() => handleClick(item?.id)} aria-label={item?.type} tabindex="-1">
 							<Divider mode={item?.mode} size={item?.size} />
+						</button>
+
+						<!-- HEADING -->
+					{:else if Heading && item?.type === 'heading' && !hide_mobile}
+						<button onclick={() => handleClick(item?.id)} style:width="100%" style:text-align="inherit">
+							<Heading
+								text={item?.text}
+								size={item?.size}
+								align={item?.align}
+								color={item?.color}
+							/>
 						</button>
 
 						<!-- GRAPH -->

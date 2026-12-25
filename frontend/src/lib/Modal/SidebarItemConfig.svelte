@@ -31,6 +31,8 @@
 	import Time from '$lib/Sidebar/Time.svelte';
 	import Date from '$lib/Sidebar/Date.svelte';
 	import Divider from '$lib/Sidebar/Divider.svelte';
+	import Heading from '$lib/Sidebar/Heading.svelte';
+	import ButtonTile from '$lib/Main/Button.svelte';
 	import Navigate from '$lib/Sidebar/Navigate.svelte';
 	import Weather from '$lib/Sidebar/Weather.svelte';
 	import WeatherForecast from '$lib/Sidebar/WeatherForecast.svelte';
@@ -114,6 +116,18 @@
 			props: {
 				demo: true
 			}
+		},
+		{
+			id: 'button',
+			type: 'Button',
+			component: ButtonTile,
+			props: { sel: { id: 0, type: 'button', entity_id: $demo.sensor }, displayOnly: true }
+		},
+		{
+			id: 'heading',
+			type: 'Überschrift',
+			component: Heading,
+			props: { text: 'Überschrift', size: 'normal' }
 		},
 		{
 			id: 'divider',
@@ -277,6 +291,17 @@
 
 			case 'divider':
 				openModal(() => import('$lib/Modal/DividerConfig.svelte'), { sel: selected });
+				break;
+
+			case 'button':
+				openModal(() => import('$lib/Modal/ButtonConfig.svelte'), {
+					sel: selected,
+					demo: $demo.sensor
+				});
+				break;
+
+			case 'heading':
+				openModal(() => import('$lib/Modal/HeadingConfig.svelte'), { sel: selected });
 				break;
 
 			case 'sensor':
