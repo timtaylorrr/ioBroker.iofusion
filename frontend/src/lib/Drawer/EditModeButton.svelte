@@ -41,6 +41,8 @@
 		openModal(() => import('$lib/Modal/ConfirmAlert.svelte'), {
 			title: $lang('unsaved_changes_title'),
 			message: $lang('unsaved_changes'),
+			confirmLabel: 'Änderungen verwerfen',
+			cancelLabel: 'Weiter bearbeiten',
 			confirm: () => {
 				toggleEditMode('restore');
 				closeModal();

@@ -60,7 +60,7 @@
 		float: right;
 		font-size: 0.8rem;
 		cursor: pointer;
-		height: 1.8rem;
+		height: 2.2rem;
 		align-items: center;
 		border: inherit;
 		border-radius: 0.4rem;

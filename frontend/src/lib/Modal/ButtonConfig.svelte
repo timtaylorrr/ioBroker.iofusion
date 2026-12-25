@@ -197,6 +197,24 @@
 			</button>
 		</div>
 
+		{#if variantOptions.length && !displayOnly}
+			<h2>Kacheltyp</h2>
+			<div class="button-container">
+				{#each variantOptions as [value, label]}
+					<button
+						class:selected={variant === value}
+						onclick={() => {
+							variant = value;
+							set('variant', value);
+						}}
+						use:Ripple={$ripple}
+					>
+						{label}
+					</button>
+				{/each}
+			</div>
+		{/if}
+
 		<h2>{$lang('name')}</h2>
 
 		<div class="icon-gallery-container">
@@ -239,53 +257,6 @@
 				}}
 				style:padding="0.85rem"
 				class:template-active={template?.name?.output}
-			>
-				<Icon icon="ph:brackets-curly-bold" height="none" /></button
-			>
-		</div>
-
-		<h2>{$lang('state')}</h2>
-
-		<div class="icon-gallery-container">
-			<InputClear
-				condition={stateOverride}
-				onclear={() => {
-					stateOverride = undefined;
-					set('state');
-				}}
-			>
-				{#snippet children(padding)}
-					<input
-						name={$lang('state')}
-						class="input"
-						type="text"
-						placeholder={template?.state?.output ||
-							(entity_id && $states?.[entity_id]?.state) ||
-							$lang('state')}
-						autocomplete="off"
-						spellcheck="false"
-						bind:value={stateOverride}
-						onchange={(event) => set('state', event)}
-						style:padding
-						disabled={Boolean(template?.state?.output)}
-						class:disabled={Boolean(template?.state?.output)}
-					/>
-				{/snippet}
-			</InputClear>
-
-			<button
-				use:Ripple={$ripple}
-				title={$lang('template')}
-				class="icon-gallery"
-				onclick={async () => {
-					if (!sel?.id) return;
-					openModal(() => import('$lib/Modal/Templater.svelte'), {
-						sel,
-						type: 'state'
-					});
-				}}
-				style:padding="0.85rem"
-				class:template-active={template?.state?.output}
 			>
 				<Icon icon="ph:brackets-curly-bold" height="none" /></button
 			>
@@ -486,23 +457,54 @@
 			<SizeFields {sel} {set} />
 		{/if}
 
-		{#if variantOptions.length && !displayOnly}
-			<h2>Kacheltyp</h2>
-			<div class="button-container">
-				{#each variantOptions as [value, label]}
-					<button
-						class:selected={variant === value}
-						onclick={() => {
-							variant = value;
-							set('variant', value);
-						}}
-						use:Ripple={$ripple}
-					>
-						{label}
-					</button>
-				{/each}
-			</div>
-		{/if}
+		<details class="extra" open={!!sel?.state || displayOnly}>
+			<summary>Erweitert (Zustand, Antippen, Regler)</summary>
+		<h2>{$lang('state')} (fester Text)</h2>
+
+		<div class="icon-gallery-container">
+			<InputClear
+				condition={stateOverride}
+				onclear={() => {
+					stateOverride = undefined;
+					set('state');
+				}}
+			>
+				{#snippet children(padding)}
+					<input
+						name={$lang('state')}
+						class="input"
+						type="text"
+						placeholder={template?.state?.output ||
+							(entity_id && $states?.[entity_id]?.state) ||
+							$lang('state')}
+						autocomplete="off"
+						spellcheck="false"
+						bind:value={stateOverride}
+						onchange={(event) => set('state', event)}
+						style:padding
+						disabled={Boolean(template?.state?.output)}
+						class:disabled={Boolean(template?.state?.output)}
+					/>
+				{/snippet}
+			</InputClear>
+
+			<button
+				use:Ripple={$ripple}
+				title={$lang('template')}
+				class="icon-gallery"
+				onclick={async () => {
+					if (!sel?.id) return;
+					openModal(() => import('$lib/Modal/Templater.svelte'), {
+						sel,
+						type: 'state'
+					});
+				}}
+				style:padding="0.85rem"
+				class:template-active={template?.state?.output}
+			>
+				<Icon icon="ph:brackets-curly-bold" height="none" /></button
+			>
+		</div>
 
 		<!-- Display-Only Option Section -->
 		<h2>{$lang('display_only') || 'Display Only'}</h2>
@@ -648,6 +650,8 @@
 				{$lang('no')}
 			</button>
 		</div>
+
+		</details>
 
 		{#if isVacuumEntity && !displayOnly}
 			<h2>{$lang('battery') || 'Battery'}</h2>
@@ -853,7 +857,7 @@
 		display: flex;
 		align-items: center;
 		background-color: rgba(255, 193, 7, 0.2);
-		border-left: 3px solid rgb(255, 193, 7);
+		border: 1px solid rgba(255, 193, 7, 0.5);
 		padding: 0.7rem 1rem;
 		margin: 0.5rem 0 1.5rem 0;
 		border-radius: 0.3rem;

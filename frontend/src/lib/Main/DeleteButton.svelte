@@ -10,7 +10,22 @@
 	 * Removes the section from the `sections` array of the view.
 	 * After removal, updates the dashboard and records the changes.
 	 */
+	let armed = $state(false);
+	let armTimer: ReturnType<typeof setTimeout> | undefined;
+
+	/** first tap arms the button ("Löschen?"), the second tap within 3 s deletes */
 	function handleClick() {
+		if (!armed) {
+			armed = true;
+			armTimer = setTimeout(() => (armed = false), 3000);
+			return;
+		}
+		clearTimeout(armTimer);
+		armed = false;
+		remove();
+	}
+
+	function remove() {
 		// top-level section
 		if (view.sections.includes(section)) {
 			view.sections = view.sections.filter((sec: any) => sec !== section);
@@ -43,7 +58,7 @@
 </script>
 
 <button
-	title={$lang('remove')}
+	title={armed ? 'Nochmal tippen zum Löschen' : $lang('remove')}
 	transition:scale={{ start: 0.9, duration: $motion }}
 	onclick={handleClick}
 	use:Ripple={{ ...$ripple, color: 'rgba(0, 0, 0, 0.35)' }}
@@ -51,6 +66,7 @@
 	<div class="icon">
 		<Icon icon="ic:round-delete" height="none" />
 	</div>
+	{#if armed}<span class="ask">Löschen?</span>{/if}
 </button>
 
 <style>
@@ -62,7 +78,8 @@
 		float: right;
 		font-size: 0.8rem;
 		cursor: pointer;
-		height: 1.8rem;
+		height: 2.2rem;
+		gap: 0.35rem;
 		align-items: center;
 		border: inherit;
 		border-radius: 0.4rem;
@@ -70,6 +87,10 @@
 		font-family: inherit;
 		overflow: hidden;
 		white-space: nowrap;
+	}
+
+	.ask {
+		font-size: 0.85rem;
 	}
 
 	.icon {

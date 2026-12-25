@@ -198,9 +198,10 @@
 	}
 
 	// Groesse von Kacheln und Schrift: alles ist in rem, also reicht die Basisschrift
+	// (not while editing: the editor stays at normal size, so no control can leave the screen)
 	$effect(() => {
 		const scale = Number($dashboard?.ui_scale) || 100;
-		document.documentElement.style.fontSize = scale === 100 ? '' : scale + '%';
+		document.documentElement.style.fontSize = scale === 100 || $editMode ? '' : scale + '%';
 	});
 </script>
 

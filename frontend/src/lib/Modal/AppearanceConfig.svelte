@@ -145,6 +145,10 @@
 		</div>
 
 		<h2>Größe von Kacheln und Schrift</h2>
+		<p class="hint">
+			Wirkt in der normalen Ansicht, zum Beispiel auf dem Wandtablet. Beim Bearbeiten bleibt alles in
+			Normalgröße, damit nichts aus dem Bild rutscht. Nach „Fertig“ siehst du das Ergebnis.
+		</p>
 		<div class="button-container">
 			{#each scales as sc (sc.value)}
 				<button
@@ -233,6 +237,13 @@
 {/if}
 
 <style>
+	.hint {
+		margin: 0 0 0.6rem;
+		font-size: 0.82rem;
+		opacity: 0.7;
+		line-height: 1.35;
+	}
+
 	.selected_theme {
 		outline: 2px solid white;
 		border-radius: 0.6rem;

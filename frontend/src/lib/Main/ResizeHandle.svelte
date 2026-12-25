@@ -81,24 +81,43 @@
 <style>
 	.handle {
 		position: absolute;
-		right: 0.15rem;
-		bottom: 0.15rem;
-		width: 1.35rem;
-		height: 1.35rem;
-		padding: 0.2rem;
+		right: 0;
+		bottom: 0;
+		/* touch area 2.75rem; the visible corner is the ::before */
+		width: 2.75rem;
+		height: 2.75rem;
+		padding: 0;
 		box-sizing: border-box;
-		border-radius: 0.4rem;
 		color: white;
-		background: rgba(0, 0, 0, 0.55);
+		background: none;
 		cursor: nwse-resize;
 		touch-action: none;
 		z-index: 20;
 	}
 
+	.handle::before {
+		content: '';
+		position: absolute;
+		right: 0.15rem;
+		bottom: 0.15rem;
+		width: 1.35rem;
+		height: 1.35rem;
+		border-radius: 0.4rem;
+		background: rgba(0, 0, 0, 0.55);
+	}
+
+	.handle svg {
+		position: absolute;
+		right: 0.35rem;
+		bottom: 0.35rem;
+		width: 0.95rem;
+		height: 0.95rem;
+	}
+
 	.label {
 		position: absolute;
-		right: 1.6rem;
-		bottom: 0;
+		right: 1.9rem;
+		bottom: 0.15rem;
 		white-space: nowrap;
 		font-size: 0.75rem;
 		padding: 0.1rem 0.4rem;

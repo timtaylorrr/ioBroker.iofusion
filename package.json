@@ -1,44 +1,44 @@
 {
-	"name": "iobroker.iofusion",
-	"version": "0.10.0",
-	"description": "Drag-and-drop dashboard for ioBroker, based on ha-fusion",
-	"license": "MIT",
-	"main": "main.js",
-	"keywords": [
-		"ioBroker",
-		"dashboard",
-		"visualization",
-		"ha-fusion"
-	],
-	"engines": {
-		"node": ">=20"
-	},
-	"files": [
-		"main.js",
-		"io-package.json",
-		"LICENSE",
-		"admin/",
-		"lib/",
-		"frontend/build/",
-		"frontend/data/"
-	],
-	"scripts": {
-		"build:frontend": "cd frontend && pnpm install && pnpm build",
-		"dev": "node dev/run.js",
-		"test": "node --test \"test/**/*.test.js\""
-	},
-	"dependencies": {
-		"@iobroker/adapter-core": "^3.2.3",
-		"js-yaml": "^4.3.2",
-		"ws": "^8.18.0"
-	},
-	"repository": {
-		"type": "git",
-		"url": "git+https://github.com/timtaylorrr/ioBroker.iofusion.git"
-	},
-	"bugs": {
-		"url": "https://github.com/timtaylorrr/ioBroker.iofusion/issues"
-	},
-	"homepage": "https://github.com/timtaylorrr/ioBroker.iofusion#readme",
-	"author": "ioFusion contributors"
+  "name": "iobroker.iofusion",
+  "version": "0.11.0",
+  "description": "Drag-and-drop dashboard for ioBroker, based on ha-fusion",
+  "license": "MIT",
+  "main": "main.js",
+  "keywords": [
+    "ioBroker",
+    "dashboard",
+    "visualization",
+    "ha-fusion"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "main.js",
+    "io-package.json",
+    "LICENSE",
+    "admin/",
+    "lib/",
+    "frontend/build/",
+    "frontend/data/"
+  ],
+  "scripts": {
+    "build:frontend": "cd frontend && pnpm install && pnpm build",
+    "dev": "node dev/run.js",
+    "test": "node --test \"test/**/*.test.js\""
+  },
+  "dependencies": {
+    "@iobroker/adapter-core": "^3.2.3",
+    "js-yaml": "^4.3.2",
+    "ws": "^8.18.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/timtaylorrr/ioBroker.iofusion.git"
+  },
+  "bugs": {
+    "url": "https://github.com/timtaylorrr/ioBroker.iofusion/issues"
+  },
+  "homepage": "https://github.com/timtaylorrr/ioBroker.iofusion#readme",
+  "author": "ioFusion contributors"
 }

@@ -9,8 +9,18 @@
 		cancel,
 		title: alertTitle,
 		message,
-		isOpen
-	}: { confirm: any; cancel: any; title: string; message: string; isOpen: boolean } = $props();
+		isOpen,
+		confirmLabel = undefined,
+		cancelLabel = undefined
+	}: {
+		confirm: any;
+		cancel: any;
+		title: string;
+		message: string;
+		isOpen: boolean;
+		confirmLabel?: string;
+		cancelLabel?: string;
+	} = $props();
 
 	let cancelButton = $state<HTMLButtonElement>();
 
@@ -31,11 +41,11 @@
 				style:background-color="#ae2e2e"
 				use:Ripple={{ ...$ripple, color: 'rgba(0, 0, 0, 0.35)' }}
 			>
-				{$lang('ok')}
+				{confirmLabel ?? $lang('ok')}
 			</button>
 
 			<button bind:this={cancelButton} onclick={cancel} use:Ripple={$ripple}>
-				{$lang('cancel')}
+				{cancelLabel ?? $lang('cancel')}
 			</button>
 		</div>
 	</Modal>
