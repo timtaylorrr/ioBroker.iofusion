@@ -7,6 +7,7 @@
 	import Empty from '$lib/Main/Empty.svelte';
 	import DaysSince from '$lib/Main/DaysSince.svelte';
 	import Entities from '$lib/Main/Entities.svelte';
+	import Temperatures from '$lib/Main/Temperatures.svelte';
 	import SpotifyPlayer from '$lib/Main/SpotifyPlayer.svelte';
 
 	import AlertFrame from '$lib/Tiles/AlertFrame.svelte';
@@ -25,6 +26,8 @@
 		<DaysSince sel={item} {sectionName} />
 	{:else if item?.type === 'entities'}
 		<Entities sel={item} {sectionName} />
+	{:else if item?.type === 'temperatures'}
+		<Temperatures sel={item} {sectionName} />
 	{:else if item?.type === 'spotify_player'}
 		<SpotifyPlayer sel={item} {sectionName} />
 	{:else if item?.type === 'spotify_player_large'}

@@ -1,8 +1,12 @@
 {
 	"common": {
 		"name": "iofusion",
-		"version": "0.14.0",
+		"version": "0.15.0",
 		"news": {
+			"0.15.0": {
+				"en": "New object type \"Temperatures\": pick several temperature sensors, give each its own name, show them side by side or one below the other",
+				"de": "Neuer Objekttyp \"Temperaturen\": mehrere Temperatursensoren wählen, jedem einen eigenen Namen geben, nebeneinander oder untereinander anzeigen"
+			},
 			"0.14.0": {"en": "Camera: the live tile and the large view show real video (ffmpeg must be installed on the host); without it, snapshots in quick succession", "de": "Kamera: Live-Kachel und große Ansicht zeigen echtes Video (ffmpeg muss auf dem Rechner installiert sein); ohne ffmpeg Standbilder in schneller Folge"},
 			"0.13.0": {
 				"en": "Buttons: \"hold to trigger\" (seconds): a tile switches on only after it was held that long and off again on release, e.g. for door openers",

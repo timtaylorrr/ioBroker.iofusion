@@ -139,3 +139,14 @@ describe('info chips', () => {
 		expect(presenceText('2 Personen')).toBe('2 Personen');
 	});
 });
+
+import { temperatureColor } from './logic';
+describe('temperatureColor', () => {
+	it('is blue when cold, orange when hot, grey when unknown', () => {
+		expect(temperatureColor(-5)).toBe('hsl(215 78% 64%)');
+		expect(temperatureColor(30)).toBe('hsl(25 78% 64%)');
+		expect(temperatureColor(45)).toBe('hsl(25 78% 64%)');
+		expect(temperatureColor(15)).toBe('hsl(120 78% 64%)');
+		expect(temperatureColor(undefined)).toBe('rgb(148, 163, 184)');
+	});
+});

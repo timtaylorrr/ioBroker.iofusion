@@ -181,3 +181,11 @@ export function presenceText(state: string | undefined): string | undefined {
 	if (['off', 'false', 'not_home'].includes(state.toLowerCase())) return 'Abwesend';
 	return state;
 }
+
+/** colour for a temperature: blue at 0 °C and below, through teal and amber to orange at 30 °C and above */
+export function temperatureColor(value: number | undefined): string {
+	if (value === undefined) return 'rgb(148, 163, 184)';
+	const t = Math.min(1, Math.max(0, value / 30));
+	const hue = Math.round(215 - t * 190); // 215 (blue) -> 25 (orange)
+	return `hsl(${hue} 78% 64%)`;
+}

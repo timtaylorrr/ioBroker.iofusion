@@ -123,7 +123,8 @@
 			'picture_elements',
 			'camera',
 			'spotify_player_large',
-			'entities'
+			'entities',
+			'temperatures'
 		];
 		const span = { ...(large.includes(type) ? { column: 2, row: 4 } : gridSpan(type, size)) };
 		// free size (dragged or typed): columns and rows of the grid

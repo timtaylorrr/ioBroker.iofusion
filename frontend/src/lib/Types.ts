@@ -44,7 +44,7 @@ export interface Views {
 }
 
 export type Item =
-	ButtonItem | CameraItem | EmptyItem | DaysSinceItem | EntitiesItem | SpotifyPlayerItem;
+	ButtonItem | CameraItem | EmptyItem | DaysSinceItem | EntitiesItem | TemperaturesItem | SpotifyPlayerItem;
 
 export interface Section {
 	id?: number;
@@ -402,4 +402,12 @@ export interface KonvaStore {
 	mode: KonvaMode;
 	undoStack: KonvaHistory[];
 	redoStack: KonvaHistory[];
+}
+
+export interface TemperaturesItem {
+	type: string;
+	id: number;
+	name?: string;
+	layout?: 'row' | 'column'; // row = side by side, column = one below the other
+	temps?: { entity_id: string; name?: string }[];
 }

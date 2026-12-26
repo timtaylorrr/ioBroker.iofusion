@@ -22,6 +22,7 @@
 	import Ripple from '$lib/Actions/ripple';
 	import PictureElements from '$lib/Main/PictureElements.svelte';
 	import DaysSince from '$lib/Main/DaysSince.svelte';
+	import Temperatures from '$lib/Main/Temperatures.svelte';
 	import SpotifyPlayer from '$lib/Main/SpotifyPlayer.svelte';
 
 	import Tile from '$lib/Tiles/Tile.svelte';
@@ -88,6 +89,24 @@
 			props: {
 				demo: $demo.sensor,
 				sel: selected
+			}
+		},
+		{
+			id: 'temperatures',
+			description: 'Mehrere Temperaturen mit eigenen Namen',
+			type: 'Temperaturen',
+			component: Temperatures,
+			props: {
+				sel: {
+					id: selected?.id,
+					type: 'temperatures',
+					name: 'Temperaturen',
+					temps: [
+						{ entity_id: 'a', name: 'Wohnzimmer', preview: 21.5 },
+						{ entity_id: 'b', name: 'Außen', preview: 4.2 },
+						{ entity_id: 'c', name: 'Pool', preview: 17.8 }
+					]
+				}
 			}
 		},
 		{
@@ -217,6 +236,9 @@
 					demo: $demo.sensor,
 					sel: selected
 				});
+				break;
+			case 'temperatures':
+				openModal(() => import('$lib/Modal/TemperaturesConfig.svelte'), { sel: selected });
 				break;
 			case 'days_since':
 				openModal(() => import('$lib/Modal/DaysSinceConfig.svelte'), {
