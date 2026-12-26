@@ -157,7 +157,7 @@ class IoFusion extends utils.Adapter {
 		const dataDir = (this.dataDir = path.join(utils.getAbsoluteInstanceDataDir(this), 'data'));
 		ensureDataDir(dataDir);
 		const token = loadToken(dataDir);
-		const cameras = createCameras(this.config, this.log);
+		const cameras = (this.cameras = createCameras(this.config, this.log));
 		this.bridge = new Bridge(iob, {
 			token,
 			cameras,
@@ -227,6 +227,7 @@ class IoFusion extends utils.Adapter {
 			clearTimeout(this.refreshTimer);
 			clearTimeout(this.slowRefreshTimer);
 			this.bridge?.close();
+			this.cameras?.stop();
 			this.server?.close();
 			this.setState('info.connection', false, true);
 		} finally {

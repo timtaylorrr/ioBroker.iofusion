@@ -30,5 +30,7 @@
 	"Camera password": "Kamera-Passwort",
 	"Hikvision: http://<IP>/ISAPI/Streaming/channels/101/picture - Reolink: http://<IP>/cgi-bin/api.cgi?cmd=Snap&channel=0": "Hikvision: http://<IP>/ISAPI/Streaming/channels/101/picture - Reolink: http://<IP>/cgi-bin/api.cgi?cmd=Snap&channel=0",
 	"Camera 4": "Kamera 4",
-	"Accept self-signed certificate": "Selbstsigniertes Zertifikat zulassen"
+	"Accept self-signed certificate": "Selbstsigniertes Zertifikat zulassen",
+	"Video URL (RTSP, optional)": "Video-Adresse (RTSP, optional)",
+	"Live view with ffmpeg. Empty = derived from a Hikvision or Reolink snapshot URL.": "Live-Ansicht mit ffmpeg. Leer = wird aus der Schnappschuss-Adresse von Hikvision oder Reolink abgeleitet."
 }

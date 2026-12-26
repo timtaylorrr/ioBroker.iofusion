@@ -39,6 +39,14 @@ The browser only gets `/api/camera_proxy/camera.<name>`; the adapter fetches the
 - Reolink: `http://<IP>/cgi-bin/api.cgi?cmd=Snap&channel=0` (the login is added by the adapter)
 
 "Accept self-signed certificate" applies to that camera only and is off by default.
+### Live video
+Set the camera tile to "Live". The tile and the large view then show the RTSP stream of the camera, converted
+by **ffmpeg** on the ioBroker host (`sudo apt install ffmpeg`). ffmpeg runs only while somebody is watching.
+The RTSP address is derived from a Hikvision or Reolink snapshot URL (Reolink: the small stream); the field
+"Video URL" overrides it. RTSP must be enabled in the camera. Without video the live view shows snapshots in
+quick succession and the log says why. The camera login is part of the ffmpeg command line and therefore
+visible to other users of the host.
+
 After a refused login the adapter pauses that camera (5 minutes, doubling up to one hour) so that the camera
 does not lock the address. Restart the instance after correcting the password.
 

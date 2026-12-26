@@ -113,6 +113,7 @@
 			"sm": 8,
 			"help": "Hikvision: http://<IP>/ISAPI/Streaming/channels/101/picture - Reolink: http://<IP>/cgi-bin/api.cgi?cmd=Snap&channel=0"
 		},
+		"camera1VideoUrl": {"type": "text", "label": "Video URL (RTSP, optional)", "sm": 12, "newLine": true, "help": "Live view with ffmpeg. Empty = derived from a Hikvision or Reolink snapshot URL."},
 		"camera1User": {
 			"type": "text",
 			"label": "Camera user",
@@ -148,6 +149,7 @@
 			"sm": 8,
 			"help": "Hikvision: http://<IP>/ISAPI/Streaming/channels/101/picture - Reolink: http://<IP>/cgi-bin/api.cgi?cmd=Snap&channel=0"
 		},
+		"camera2VideoUrl": {"type": "text", "label": "Video URL (RTSP, optional)", "sm": 12, "newLine": true, "help": "Live view with ffmpeg. Empty = derived from a Hikvision or Reolink snapshot URL."},
 		"camera2User": {
 			"type": "text",
 			"label": "Camera user",
@@ -183,6 +185,7 @@
 			"sm": 8,
 			"help": "Hikvision: http://<IP>/ISAPI/Streaming/channels/101/picture - Reolink: http://<IP>/cgi-bin/api.cgi?cmd=Snap&channel=0"
 		},
+		"camera3VideoUrl": {"type": "text", "label": "Video URL (RTSP, optional)", "sm": 12, "newLine": true, "help": "Live view with ffmpeg. Empty = derived from a Hikvision or Reolink snapshot URL."},
 		"camera3User": {
 			"type": "text",
 			"label": "Camera user",
@@ -218,6 +221,7 @@
 			"sm": 8,
 			"help": "Hikvision: http://<IP>/ISAPI/Streaming/channels/101/picture - Reolink: http://<IP>/cgi-bin/api.cgi?cmd=Snap&channel=0"
 		},
+		"camera4VideoUrl": {"type": "text", "label": "Video URL (RTSP, optional)", "sm": 12, "newLine": true, "help": "Live view with ffmpeg. Empty = derived from a Hikvision or Reolink snapshot URL."},
 		"camera4User": {
 			"type": "text",
 			"label": "Camera user",

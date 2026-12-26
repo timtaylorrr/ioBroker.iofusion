@@ -31,10 +31,9 @@
 		(demo && $states?.[demo]) || (sel?.entity_id ? $states?.[sel?.entity_id] : undefined)
 	);
 	let frontend_stream_type = $derived(entity?.attributes?.frontend_stream_type);
-	// Older Home Assistant camera entities may omit frontend_stream_type even
-	// though camera/stream can provide HLS. An explicitly enabled live card
-	// should try that API before falling back to a still image.
-	let effective_stream_type = $derived(frontend_stream_type || (sel?.stream ? 'hls' : undefined));
+	// ioFusion cameras have no HLS or WebRTC: without a stream type the live card
+	// shows the MJPEG stream of the camera proxy.
+	let effective_stream_type = $derived(frontend_stream_type);
 	let size = $derived(sel?.size === 'contain' ? 'contain' : 'cover');
 
 	let cameraProps = $derived({
