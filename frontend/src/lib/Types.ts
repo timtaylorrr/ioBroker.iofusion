@@ -91,6 +91,8 @@ export interface EmptyItem {
 }
 
 export interface ButtonItem {
+	/** hold this long before it switches on, off again on release */
+	hold_seconds?: number;
 	tile_size?: string;
 	tile_cols?: number;
 	tile_rows?: number;

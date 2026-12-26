@@ -251,7 +251,7 @@
 	 */
 	function toggle() {
 		// For display-only entities, don't do anything when clicked
-		if (isDisplayOnly || isCover) {
+		if (isDisplayOnly || isCover || holdSeconds) {
 			return; // No action for display-only entities
 		}
 
@@ -628,6 +628,7 @@
 	}
 
 	onDestroy(() => {
+		holdEnd();
 		unsubscribe?.();
 		if (debounceTimeout) clearTimeout(debounceTimeout);
 		clearOptimisticState();
@@ -645,9 +646,41 @@
 		pressTimer = undefined;
 	}
 
+	// ioFusion: "hold to trigger" tiles (door openers): on only after the tile was held for
+	// hold_seconds, off again as soon as it is let go. A tap does nothing.
+	let holdSeconds = $derived(!isDisplayOnly && Number(sel?.hold_seconds) > 0 ? Number(sel.hold_seconds) : 0);
+	let holdPhase: 'idle' | 'arming' | 'active' = $state('idle');
+	let holdTimer: ReturnType<typeof setTimeout> | undefined;
+	let heldEntity: string | undefined;
+
+	function holdStart() {
+		if (holdPhase !== 'idle' || !entity_id || !$connection) return;
+		const target = entity_id;
+		holdPhase = 'arming';
+		holdTimer = setTimeout(() => {
+			holdPhase = 'active';
+			heldEntity = target;
+			// hold: the server switches off again if this browser disappears
+			callService($connection, 'homeassistant', 'turn_on', { entity_id: target, hold: true });
+		}, holdSeconds * 1000);
+	}
+
+	function holdEnd() {
+		clearTimeout(holdTimer);
+		holdPhase = 'idle';
+		if (!heldEntity) return;
+		const target = heldEntity;
+		heldEntity = undefined;
+		callService($connection, 'homeassistant', 'turn_off', { entity_id: target });
+	}
+
 	function pressDown(event: PointerEvent) {
 		handlePointer();
 		longPressed = false;
+		if (holdSeconds && !$editMode) {
+			if (event.button === 0) holdStart();
+			return;
+		}
 		if ($editMode || isDisplayOnly || more_info === false) return;
 		pressStart = { x: event.clientX, y: event.clientY };
 		cancelPress();
@@ -659,7 +692,18 @@
 		}, LONG_PRESS_MS);
 	}
 
+	function pressEnd() {
+		cancelPress();
+		holdEnd();
+	}
+
 	function pressMove(event: PointerEvent) {
+		// moving the finger away before the time is up cancels
+		if (holdPhase === 'arming') {
+			const box = container.getBoundingClientRect();
+			const { clientX: x, clientY: y } = event;
+			if (x < box.left || x > box.right || y < box.top || y > box.bottom) holdEnd();
+		}
 		if (pressTimer && Math.hypot(event.clientX - pressStart.x, event.clientY - pressStart.y) > 10) {
 			cancelPress();
 		}
@@ -673,7 +717,7 @@
 	}
 
 	function handleSlideStart(event: PointerEvent | MouseEvent | TouchEvent) {
-		if (!isLightWithBrightness || isDisplayOnly || $editMode) return;
+		if (!isLightWithBrightness || isDisplayOnly || $editMode || holdSeconds) return;
 
 		// Don't prevent default here - let normal click handling work if no slide occurs
 		slideStartX = 'touches' in event ? event.touches[0].clientX : event.clientX;
@@ -781,6 +825,13 @@
 	}
 </script>
 
+<svelte:window onblur={holdEnd} onpagehide={holdEnd} />
+<svelte:document
+	onvisibilitychange={() => {
+		if (document.hidden) holdEnd();
+	}}
+/>
+
 <div
 	class="container"
 	class:has-cover={hasCtrl && !$editMode}
@@ -799,12 +850,13 @@
 		: sel?.tile_size === 'small'
 			? $itemHeight * 0.75
 			: $itemHeight}px"
+	style:touch-action={holdSeconds && !$editMode ? 'none' : undefined}
 	onpointerenter={handlePointer}
 	onpointerdown={pressDown}
 	onpointermove={pressMove}
-	onpointerup={cancelPress}
-	onpointerleave={cancelPress}
-	onpointercancel={cancelPress}
+	onpointerup={pressEnd}
+	onpointerleave={pressEnd}
+	onpointercancel={pressEnd}
 	oncontextmenu={(event) => {
 		// no browser menu on a long press of a tile
 		if (!$editMode && !isDisplayOnly) event.preventDefault();
@@ -818,6 +870,14 @@
 			: 'rgba(0, 0, 0, 0)'
 	}}
 >
+	{#if holdPhase !== 'idle'}
+		<div
+			class="hold-fill"
+			class:active={holdPhase === 'active'}
+			style:animation-duration="{holdSeconds}s"
+		></div>
+	{/if}
+
 	<!-- ICON -->
 
 	<div
@@ -886,6 +946,10 @@
 		onkeydown={(event) => {
 			if (event.key === 'Enter' || event.key === ' ') {
 				event.preventDefault();
+				if (holdSeconds && !$editMode) {
+					if (!event.repeat) holdStart();
+					return;
+				}
 				if (!$editMode && !isDisplayOnly) {
 					toggle();
 				} else if ($editMode) {
@@ -893,6 +957,10 @@
 				}
 			}
 		}}
+		onkeyup={(event) => {
+			if (event.key === 'Enter' || event.key === ' ') holdEnd();
+		}}
+		onblur={holdEnd}
 		onpointerdown={handleSlideStart}
 		onmousedown={handleSlideStart}
 		ontouchstart={handleSlideStart}
@@ -1026,6 +1094,29 @@
 		/* fix ripple */
 		transform: translateZ(0);
 		overflow: hidden;
+	}
+
+	/* hold to trigger: fills while held, solid once triggered */
+	.hold-fill {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		background: rgba(75, 166, 237, 0.35);
+		transform-origin: left;
+		animation: hold-fill linear forwards;
+	}
+
+	.hold-fill.active {
+		background: rgba(75, 166, 237, 0.6);
+	}
+
+	@keyframes hold-fill {
+		from {
+			transform: scaleX(0);
+		}
+		to {
+			transform: scaleX(1);
+		}
 	}
 
 	/* Display-only items get a more subtle styling */

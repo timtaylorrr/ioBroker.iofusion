@@ -49,3 +49,37 @@ test('unknown entities are reported', async () => {
 	await call('switch', 'toggle', 'switch.does_not_exist');
 	assert.strictEqual(replies[0].error.code, 'not_found');
 });
+
+test('a held entity is switched off when the browser disappears or holds too long', async () => {
+	const writes = [];
+	const list = [{ id: 'knx.0.Tuer', obj: st('Tür', 'switch', 'boolean'), state: { val: false } }];
+	const bridge = new Bridge({ list: async () => list, setState: async (id, val) => writes.push([id, val]), onStateChange: () => {} }, { token: 't', log: { info() {} } });
+	await bridge.init();
+	const handlers = {};
+	const ws = { readyState: 1, OPEN: 1, send() {}, close() {}, on: (name, fn) => (handlers[name] = fn) };
+	const connect = async () => {
+		writes.length = 0;
+		bridge.onConnection(ws);
+		await say({ type: 'auth', access_token: 't' });
+	};
+	const say = (m) => handlers.message(Buffer.from(JSON.stringify(m)));
+	const call = (service, extra = {}) => say({ id: 1, type: 'call_service', domain: 'homeassistant', service, service_data: { entity_id: 'switch.knx_0_tuer', ...extra } });
+	const onOff = [['knx.0.Tuer', true], ['knx.0.Tuer', false]];
+
+	await connect();
+	await call('turn_on', { hold: true });
+	await call('turn_off');
+	handlers.close();
+	assert.deepStrictEqual(writes, onOff, 'a released entity is not written again');
+
+	await connect();
+	await call('turn_on', { hold: true });
+	handlers.close();
+	assert.deepStrictEqual(writes, onOff);
+
+	bridge.maxHoldMs = 10;
+	await connect();
+	await call('turn_on', { hold: true });
+	await new Promise((resolve) => setTimeout(resolve, 40));
+	assert.deepStrictEqual(writes, onOff);
+});

@@ -1,8 +1,12 @@
 {
 	"common": {
 		"name": "iofusion",
-		"version": "0.12.3",
+		"version": "0.13.0",
 		"news": {
+			"0.13.0": {
+				"en": "Buttons: \"hold to trigger\" (seconds): a tile switches on only after it was held that long and off again on release, e.g. for door openers",
+				"de": "Buttons: \"Zum Auslösen halten\" (Sekunden): die Kachel schaltet erst nach dieser Haltezeit ein und beim Loslassen wieder aus, z. B. für Türöffner"
+			},
 			"0.12.3": {
 				"en": "Reolink: special characters such as ! in the password are no longer percent-encoded (the camera refused them)",
 				"de": "Reolink: Sonderzeichen wie ! im Passwort werden nicht mehr prozentkodiert (die Kamera lehnte sie ab)"

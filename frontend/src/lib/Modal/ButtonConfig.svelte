@@ -457,7 +457,7 @@
 			<SizeFields {sel} {set} />
 		{/if}
 
-		<details class="extra" open={!!sel?.state || displayOnly}>
+		<details class="extra" open={!!sel?.state || !!sel?.hold_seconds || displayOnly}>
 			<summary>Erweitert (Zustand, Antippen, Regler)</summary>
 		<h2>{$lang('state')} (fester Text)</h2>
 
@@ -596,6 +596,23 @@
 					{$lang('slider_updates_release')}
 				</button>
 			</div>
+		{/if}
+
+		{#if !displayOnly}
+			<h2>Zum Auslösen halten (Sekunden)</h2>
+			<p>Ein, erst nachdem die Kachel so lange gehalten wurde, und Aus beim Loslassen. Leer = Antippen schaltet um.</p>
+			<input
+				class="input"
+				type="number"
+				min="0"
+				max="30"
+				step="1"
+				value={sel?.hold_seconds ?? ''}
+				onchange={(event) => {
+					const seconds = Number((event.currentTarget as HTMLInputElement).value);
+					set('hold_seconds', seconds > 0 ? Math.min(seconds, 30) : undefined);
+				}}
+			/>
 		{/if}
 
 		<h2>{$lang('service')}</h2>
